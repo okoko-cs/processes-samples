@@ -1,0 +1,15 @@
+bounding_box:
+# Small extent: 1 result
+#  - -1.554565
+#  - 43.417019
+#  - -1.257935
+#  - 43.58437
+# Larger extent: 2 results
+  - -1.668549
+  - 43.347152
+  - -1.141205
+  - 43.642038
+date: "2024-05-01"
+cloud_cover: 99
+provider_username: "CHANGE_ME"
+provider_password: "CHANGE_ME"

@@ -1,11 +1,32 @@
-# dummy-process
+# warp-process
+
+## About
+
+The processes search for TCI JP2000 images recursively
+into input folder and reproject it to given EPSG code projection
+in output folder.
+
+## Docker
 
 ```sh
-$ ssh trex
-$ module load singularity
-$ singularity run dummy-process-latest.simg 
-GDAL 3.4.1, released 2021/12/27
-$ singularity run dummy-process-latest.simg /work/AI4GEO/data/DTINSIGHT/datasets/input/bordeaux_20181019/ortho.vrt
+mkdir -p /tmp/cwltool_run/input /tmp/cwltool_run/output
+$ docker run \
+    -ti --rm \
+    -v /tmp:/tmp \
+    warp:latest \
+        --epsg_code EPSG:3857 \
+        --input_dir /tmp/cwltool_run/input \
+        --output_dir /tmp/cwltool_run/output
 ```
 
-See also `process-launch.sh`
+See also `process-launch.sh` for running on HPC.
+
+## CWL
+
+```bash
+mkdir -p /tmp/cwltool_run/input /tmp/cwltool_run/output
+# Run eodag command line
+cwltool --outdir /tmp/cwltool_run/input warp.cwl#eodag-cl warp\~eodag-cl.yml
+# Run warp command line
+cwltool --outdir /tmp/cwltool_run/output warp.cwl#warp-cl warp\~warp-cl.yml
+```
