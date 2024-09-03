@@ -41,8 +41,7 @@ $graph:
   outputs:
     output_products:
       type: File[]
-      outputBinding:
-        glob: '*.jp2'
+      outputSource: node_warp/output_products
 
   steps:
     node_search:
@@ -51,7 +50,14 @@ $graph:
         date: date
         cloud_cover: cloud_cover
       run: '#eodag-cl'
-      out: [download_products_path]
+      out: [download_products_paths]
+    node_warp:
+      in:
+        epsg_code: epsg_code
+        input_dirs:
+          source: node_search/download_products_paths
+      run: '#warp-cl'
+      out: [output_products]
   id: warp
   s:keywords: eodag, imagery, search, warp
 
@@ -97,7 +103,7 @@ $graph:
     - "S2_MSI_L2A"
 
   outputs:
-    download_products_path:
+    download_products_paths:
       type: Directory[]
       outputBinding:
         glob: 'S2*'
@@ -116,11 +122,12 @@ $graph:
       default: "EPSG:3857"
       inputBinding:
         prefix: --epsg_code
-    input_dir:
-      label: Input S2 products directory
-      type: Directory
+    input_dirs:
+      label: A list of input S2 products directory
+      type: Directory[]
       inputBinding:
-        prefix: --input_dir
+        prefix: --input_dirs
+        itemSeparator: ","
 
   arguments:
     - "--output_dir"
