@@ -35,4 +35,12 @@ cwltool \
     warp.cwl#eodag-cl warp\~eodag-cl.yml
 # Run warp command line
 cwltool --outdir /tmp/cwltool_run/output warp.cwl#warp-cl warp\~warp-cl.yml
+# Run full workflow
+PROVIDER_USERNAME=CHANGE_ME \
+PROVIDER_PASSWORD=CHANGE_ME \
+cwltool \
+    --outdir /tmp/cwltool_run/output \
+    --preserve-environment PROVIDER_USERNAME \
+    --preserve-environment PROVIDER_PASSWORD \
+    warp.cwl#warp warp.yml
 ```

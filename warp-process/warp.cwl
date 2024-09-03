@@ -1,6 +1,59 @@
 #!/usr/bin/env cwl-runner
 cwlVersion: v1.0
 $graph:
+- class: Workflow
+  s:softwareVersion: 0.1.0
+  label: This is a warp workflow
+  doc: |
+    The workflow is composed of 2 steps,
+    the first one searches for input products
+    and the second one reprojects the products
+    to the desired target projection.
+    
+  inputs:
+    bounding_box:
+      label: Bounding box
+      doc: Area of interest bounding box
+      type: float[]
+      inputBinding:
+        prefix: --bbox
+        itemSeparator: ","
+    date:
+      label: Date
+      doc: Considered date used to search input products
+      type: string
+      inputBinding:
+        prefix: --date
+    cloud_cover:
+      label: Cloud cover
+      doc: Allowed cloud cover in processing input products
+      type: int
+      default: 100
+      inputBinding:
+        prefix: --cloudCover
+    epsg_code:
+      label: Target projection EPSG code
+      type: string
+      default: "EPSG:3857"
+      inputBinding:
+        prefix: --epsg_code
+  
+  outputs:
+    output_products:
+      type: File[]
+      outputBinding:
+        glob: '*.jp2'
+
+  steps:
+    node_search:
+      in:
+        bounding_box: bounding_box
+        date: date
+        cloud_cover: cloud_cover
+      run: '#eodag-cl'
+      out: [download_products_path]
+  id: warp
+  s:keywords: eodag, imagery, search, warp
 
 - class: CommandLineTool
   id: eodag-cl
