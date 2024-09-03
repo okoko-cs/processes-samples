@@ -10,10 +10,7 @@ $graph:
   hints:
     DockerRequirement:
       dockerPull: eodag-search
-    EnvVarRequirement:
-      envDef:
-        PROVIDER_USERNAME: $(inputs.provider_username)
-        PROVIDER_PASSWORD: $(inputs.provider_password)
+
   inputs:
     bounding_box:
       label: Bounding box

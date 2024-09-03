@@ -26,7 +26,13 @@ See also `process-launch.sh` for running on HPC.
 ```bash
 mkdir -p /tmp/cwltool_run/input /tmp/cwltool_run/output
 # Run eodag command line
-cwltool --outdir /tmp/cwltool_run/input warp.cwl#eodag-cl warp\~eodag-cl.yml
+PROVIDER_USERNAME=CHANGE_ME \
+PROVIDER_PASSWORD=CHANGE_ME \
+cwltool \
+    --preserve-environment PROVIDER_USERNAME \
+    --preserve-environment PROVIDER_PASSWORD \
+    --outdir /tmp/cwltool_run/input \
+    warp.cwl#eodag-cl warp\~eodag-cl.yml
 # Run warp command line
 cwltool --outdir /tmp/cwltool_run/output warp.cwl#warp-cl warp\~warp-cl.yml
 ```
