@@ -15,28 +15,18 @@ $graph:
       label: Bounding box
       doc: Area of interest bounding box
       type: float[]
-      inputBinding:
-        prefix: --bbox
-        itemSeparator: ","
     date:
       label: Date
       doc: Considered date used to search input products
       type: string
-      inputBinding:
-        prefix: --date
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
       type: int
-      default: 100
-      inputBinding:
-        prefix: --cloudCover
     epsg_code:
       label: Target projection EPSG code
       type: string
       default: "EPSG:3857"
-      inputBinding:
-        prefix: --epsg_code
   
   outputs:
     output_products:
