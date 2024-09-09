@@ -3,7 +3,7 @@ cwlVersion: v1.0
 $graph:
 - class: Workflow
   s:softwareVersion: 0.1.0
-  label: This is a warp workflow
+  label: GDAL Warp workflow
   doc: |
     The workflow is composed of 2 steps,
     the first one searches for input products
