@@ -2,9 +2,8 @@
 
 ## About
 
-The processes search for TCI JP2000 images recursively
-into input folder and reproject it to given EPSG code projection
-in output folder.
+The processes search for Sentinel 2 products
+and reproject them to given EPSG code projection.
 
 ## Docker
 
