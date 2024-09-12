@@ -2,13 +2,18 @@
 cwlVersion: v1.0
 $graph:
 - class: Workflow
+  id: cog
   s:softwareVersion: 0.1.0
   label: GDAL Cloud Optimized GeoTIFF creation workflow
   doc: |
     The workflow is composed of 2 steps,
     the first one searches for input products
     and the second one creates the COG files.
-    
+  s:keywords: eodag, imagery, search, COG
+
+  requirements: 
+    ScatterFeatureRequirement: {}  
+
   inputs:
     bounding_box:
       label: Bounding box
@@ -22,16 +27,7 @@ $graph:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
       type: int
-    epsg_code:
-      label: Target projection EPSG code
-      type: string
-      default: "EPSG:3857"
   
-  outputs:
-    output_products:
-      type: File[]
-      outputSource: node_warp/output_products
-
   steps:
     node_search:
       in:
@@ -39,21 +35,26 @@ $graph:
         date: date
         cloud_cover: cloud_cover
       run: '#eodag-cl'
-      out: [download_products_paths]
-    node_warp:
+      out:
+      - result_files
+    node_cog:
+      scatter: input_file_path
       in:
-        epsg_code: epsg_code
-        input_dirs:
-          source: node_search/download_products_paths
-      run: '#warp-cl'
-      out: [output_products]
-  id: warp
-  s:keywords: eodag, imagery, search, warp
+        input_file_path:
+          source: node_search/result_files
+      run: '#cog-cl'
+      out:
+      - output_files
+
+  outputs:
+    output_files:
+      type: File[]
+      outputSource: node_cog/output_files
 
 - class: CommandLineTool
   id: eodag-cl
-  # baseCommand is useless as it is the default eodag-search container entrypoint
   s:softwareVersion: latest
+  # baseCommand is useless as it is the default eodag-search container entrypoint
 
   hints:
     DockerRequirement:
@@ -92,10 +93,10 @@ $graph:
     - "S2_MSI_L2A"
 
   outputs:
-    download_products_paths:
-      type: Directory[]
+    result_files:
+      type: File[]
       outputBinding:
-        glob: 'S2*'
+        glob: 'S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2'
 
 - class: CommandLineTool
   id: cog-cl
@@ -104,7 +105,9 @@ $graph:
   hints:
     DockerRequirement:
       dockerPull: osgeo/gdal:alpine-small-3.6.3
+
   baseCommand: gdal_translate
+
   arguments:
     - "-ot"
     - "Byte"
@@ -114,22 +117,23 @@ $graph:
     - "BIGTIFF=YES"
     - "-co"
     - "NUM_THREADS=ALL_CPUS"
+
   inputs:
     input_file_path:
-      label: A S2 products directory
+      label: A S2 products file
       type: File
       inputBinding:
         position: 1
     output_file_name:
-      label: Name of generated COG
+      label: Optional name of generated COG
       type: string?
       default: cog.tif
       inputBinding:
         position: 2
 
   outputs:
-    output_products:
-      type: File[]
+    output_files:
+      type: File
       outputBinding:
         glob: '*.tif'
 
