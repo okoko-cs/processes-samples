@@ -1,0 +1,9 @@
+input_tifs:
+- class: File
+  path: /tmp/cwltool_run/output/T30TWN_20240427T105619_TCI_60m_cog.tif
+- class: File
+  path: /tmp/cwltool_run/output/T30TWP_20240427T105619_TCI_60m_cog.tif
+- class: File
+  path: /tmp/cwltool_run/output/T30TXN_20240427T105619_TCI_60m_cog.tif
+- class: File
+  path: /tmp/cwltool_run/output/T30TXP_20240427T105619_TCI_60m_cog.tif

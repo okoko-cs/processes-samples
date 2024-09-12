@@ -44,12 +44,29 @@ $graph:
           source: node_search/result_files
       run: '#cog-cl'
       out:
-      - output_files
+      - output_file
+    node_merge:
+      in:
+        input_tifs:
+          source: node_cog/output_file
+      run: '#merge-cl'
+      out:
+      - output_file
+    node_thumbnail:
+      in:
+        input_file:
+          source: node_merge/output_file
+      run: '#thumbnail-cl'
+      out:
+      - output_file
 
   outputs:
     output_files:
       type: File[]
-      outputSource: node_cog/output_files
+      outputSource: node_cog/output_file
+    thumbnail:
+      type: File
+      outputSource: node_thumbnail/output_file
 
 - class: CommandLineTool
   id: eodag-cl
@@ -134,10 +151,80 @@ $graph:
       type: File
 
   outputs:
-    output_files:
+    output_file:
       type: File
       outputBinding:
         glob: '*.tif'
+
+- class: CommandLineTool
+  id: merge-cl
+  s:softwareVersion: latest
+
+  hints:
+    DockerRequirement:
+      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
+
+  baseCommand: python3
+
+  arguments:
+    - "/usr/bin/gdal_merge.py"
+    - "-o"
+    - "thumbnail.tif"
+    - "-of"
+    - "GTiff"
+    - "-ps"
+    - "256"
+    - "256"
+
+  inputs:
+    input_tifs:
+      type: File[]
+      inputBinding:
+        position: 1
+
+  outputs:
+    output_file:
+      type: File
+      outputBinding:
+        glob: '*.tif'     
+
+- class: CommandLineTool
+  id: thumbnail-cl
+  s:softwareVersion: latest
+
+  hints:
+    DockerRequirement:
+      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
+
+  baseCommand: gdal_translate
+
+  arguments:
+    - "-of"
+    - "JPEG"
+    - "-co"
+    - "QUALITY=90"
+    - "-co"
+    - "EXIF_THUMBNAIL=YES"
+    - "-outsize"
+    - "256"
+    - "256"
+
+  inputs:
+    input_file:
+      type: File
+      inputBinding:
+        position: 1
+    output_file_name:
+      type: string?
+      default: thumbnail.jpg
+      inputBinding:
+        position: 2
+
+  outputs:
+    output_file:
+      type: File
+      outputBinding:
+        glob: '*.jpg'     
 
 $namespaces:
   s: https://schema.org/

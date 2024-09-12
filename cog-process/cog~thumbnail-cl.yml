@@ -1,0 +1,3 @@
+input_file:
+  class: File
+  path: /tmp/cwltool_run/output/thumbnail.tif
