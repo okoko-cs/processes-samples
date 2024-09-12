@@ -12,7 +12,7 @@ $graph:
   s:keywords: eodag, imagery, search, COG
 
   requirements: 
-    ScatterFeatureRequirement: {}  
+    ScatterFeatureRequirement: {}
 
   inputs:
     bounding_box:
@@ -106,6 +106,9 @@ $graph:
     DockerRequirement:
       dockerPull: osgeo/gdal:alpine-small-3.6.3
 
+  requirements:
+    InlineJavascriptRequirement: {}
+
   baseCommand: gdal_translate
 
   arguments:
@@ -117,19 +120,18 @@ $graph:
     - "BIGTIFF=YES"
     - "-co"
     - "NUM_THREADS=ALL_CPUS"
+    - valueFrom: ${ return inputs.input_file_path; }
+    # dst_dataset is input file basename without extension plus suffix and tif extension
+    - valueFrom: ${ return inputs.input_file_path.path.split("/").slice(-1)[0].split(".")[0] + "_cog.tif"; }
 
+  # No binding in input field to avoid adding value to command line.
+  # gdal_translate src_dataset and dst_dataset
+  # are created as arguments upper to manage dst_dataset file name.
+  # Not possible to use InlineJavascriptRequirement in input field default entry
   inputs:
     input_file_path:
       label: A S2 products file
       type: File
-      inputBinding:
-        position: 1
-    output_file_name:
-      label: Optional name of generated COG
-      type: string?
-      default: cog.tif
-      inputBinding:
-        position: 2
 
   outputs:
     output_files:
