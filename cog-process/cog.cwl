@@ -44,11 +44,11 @@ $graph:
           source: node_search/result_files
       run: '#cog-cl'
       out:
-      - output_file
+      - output_cog
     node_merge:
       in:
         input_tifs:
-          source: node_cog/output_file
+          source: node_cog/output_cog
       run: '#merge-cl'
       out:
       - output_file
@@ -61,9 +61,9 @@ $graph:
       - output_file
 
   outputs:
-    output_files:
+    output_cogs:
       type: File[]
-      outputSource: node_cog/output_file
+      outputSource: node_cog/output_cog
     thumbnail:
       type: File
       outputSource: node_thumbnail/output_file
@@ -151,7 +151,7 @@ $graph:
       type: File
 
   outputs:
-    output_file:
+    output_cog:
       type: File
       outputBinding:
         glob: '*.tif'
