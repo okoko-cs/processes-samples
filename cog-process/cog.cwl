@@ -200,7 +200,7 @@ $graph:
 
   arguments:
     - "-of"
-    - "JPEG"
+    - "PNG"
     - "-co"
     - "QUALITY=90"
     - "-co"
@@ -208,6 +208,8 @@ $graph:
     - "-outsize"
     - "256"
     - "256"
+    - "-a_nodata"
+    - "0"
 
   inputs:
     input_file:
@@ -216,7 +218,7 @@ $graph:
         position: 1
     output_file_name:
       type: string?
-      default: thumbnail.jpg
+      default: thumbnail.png
       inputBinding:
         position: 2
 
@@ -224,7 +226,7 @@ $graph:
     output_file:
       type: File
       outputBinding:
-        glob: '*.jpg'     
+        glob: '*.png'     
 
 $namespaces:
   s: https://schema.org/
