@@ -27,6 +27,7 @@ mkdir -p /tmp/cwltool_run/input /tmp/cwltool_run/output
 PROVIDER_USERNAME=CHANGE_ME \
 PROVIDER_PASSWORD=CHANGE_ME \
 cwltool \
+    --leave-tmpdir \
     --preserve-environment PROVIDER_USERNAME \
     --preserve-environment PROVIDER_PASSWORD \
     --outdir /tmp/cwltool_run/input \
@@ -36,8 +37,9 @@ cwltool \
 cwltool \
     --outdir /tmp/cwltool_run/output \
     cog.cwl#cog-cl \
-    --input_file_path /tmp/cwltool_run/input/S2B_MSIL2A_20240427T105619_N0510_R094_T30TXP_20240427T123218/S2B_MSIL2A_20240427T105619_N0510_R094_T30TXP_20240427T123218.SAFE/GRANULE/L2A_T30TXP_A037300_20240427T105824/IMG_DATA/R60m/T30TXP_20240427T105619_TCI_60m.jp2 \
-    --output_file_name cog.tif
+    --input_file_path /tmp/cwltool_run/input/T30TXP_20240427T105619_TCI_60m.jp2
+    # --input_file_path /tmp/cwltool_run/input/T30TWN_20240422T105621_TCI_60m.jp2
+    # --input_file_path /tmp/cwltool_run/input/T30TWP_20240422T105621_TCI_60m.jp2
 
 # Run merge command line
 cwltool \
