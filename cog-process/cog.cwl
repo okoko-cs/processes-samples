@@ -131,8 +131,8 @@ $graph:
 
   arguments:
     # eodag download destination is current execution output dir
-    - "--outputs_prefix"
-    - $(runtime.outdir)
+    - prefix: --outputs_prefix
+      valueFrom: $(runtime.outdir)
 
   outputs:
     result_files:
