@@ -26,7 +26,17 @@ $graph:
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
-      type: int
+      type: int?
+      default: 50
+    provider:
+      label: Provider
+      type: string?
+      default: "cop_dataspace"
+
+    product_type:
+      label: Product Type
+      type: string?
+      default: "S2_MSI_L2A"
   
   steps:
     node_search:
@@ -34,6 +44,8 @@ $graph:
         bounding_box: bounding_box
         date: date
         cloud_cover: cloud_cover
+        provider: provider
+        product_type: product_type
       run: '#eodag-cl'
       out:
       - result_files
@@ -98,16 +110,29 @@ $graph:
       default: 100
       inputBinding:
         prefix: --cloudCover
+    provider:
+      label: Provider
+      doc: |
+        EODAG search provider.
+        See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
+      type: string?
+      default: "cop_dataspace"
+      inputBinding:
+        prefix: --provider
+    product_type:
+      label: Product Type
+      doc: |
+        EODAG product type to search.
+        See https://eodag.readthedocs.io/en/stable/getting_started_guide/product_types.html?highlight=product%20type#product-types-information-csv
+      type: string?
+      default: "S2_MSI_L2A"
+      inputBinding:
+        prefix: --productType
 
   arguments:
     # eodag download destination is current execution output dir
     - "--outputs_prefix"
     - $(runtime.outdir)
-    # hard coded eodag search parameters related to current process
-    - "--provider"
-    - "cop_dataspace"
-    - "--productType"
-    - "S2_MSI_L2A"
 
   outputs:
     result_files:
