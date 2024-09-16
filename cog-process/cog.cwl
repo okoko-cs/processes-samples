@@ -94,7 +94,7 @@ $graph:
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
-      type: int
+      type: int?
       default: 100
       inputBinding:
         prefix: --cloudCover
