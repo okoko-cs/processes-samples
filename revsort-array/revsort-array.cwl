@@ -27,7 +27,7 @@ $graph:
       in:
         input: input
       scatter: input
-      run: revtool.cwl
+      run: '#rev-cl'
       out:
       - output
       requirements:
@@ -39,7 +39,7 @@ $graph:
         input: rev/output
         reverse: reverse_sort
       scatter: input
-      run: sorttool.cwl
+      run: '#sort-cl'
       out:
       - output
       requirements:
@@ -47,4 +47,54 @@ $graph:
         coresMin: 1
         ramMin: 100
   id: revsort-array
+- class: CommandLineTool
+  doc: Reverse each line using the `rev` command
+
+  requirements:
+  - class: DockerRequirement
+    dockerPull: debian:stretch-slim
+  - class: InlineJavascriptRequirement
+
+  inputs:
+    input:
+      type: File
+      inputBinding: {}
+
+  outputs:
+    output:
+      type: File
+      outputBinding:
+        glob: $('reversed-' + inputs.input.basename)
+  stdout: $('reversed-' + inputs.input.basename)
+
+  baseCommand: rev
+  id: rev-cl
+- class: CommandLineTool
+  doc: Sort lines using the `sort` command
+
+  requirements:
+  - class: DockerRequirement
+    dockerPull: debian:stretch-slim
+  - class: InlineJavascriptRequirement
+
+  inputs:
+  - id: reverse
+    type: boolean
+    inputBinding:
+      prefix: --reverse
+      position: 1
+  - id: input
+    type: File
+    inputBinding:
+      position: 2
+
+  outputs:
+  - id: output
+    type: File
+    outputBinding:
+      glob: $('sorted-' + inputs.input.basename)
+  stdout: $('sorted-' + inputs.input.basename)
+
+  baseCommand: sort
+  id: sort-cl
 cwlVersion: v1.0
