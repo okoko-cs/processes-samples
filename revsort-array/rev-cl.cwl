@@ -1,0 +1,24 @@
+#!/usr/bin/env cwl-runner
+
+cwlVersion: v1.0
+class: CommandLineTool
+doc: Reverse each line using the `rev` command
+
+requirements:
+- class: DockerRequirement
+  dockerPull: debian:stretch-slim
+
+inputs:
+  input:
+    type: File
+    inputBinding: {}
+
+outputs:
+  output:
+    type: File
+    outputBinding:
+      glob: $('reversed-' + inputs.input.basename)
+stdout: $('reversed-' + inputs.input.basename)
+
+baseCommand: rev
+id: rev-cl

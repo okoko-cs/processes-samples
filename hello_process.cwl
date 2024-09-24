@@ -1,8 +1,6 @@
 #!/usr/bin/env cwl-runner
-cwlVersion: v1.0
 $graph:
 - class: Workflow
-  s:softwareVersion: 0.1.0
   label: This is a basic echo process
   doc: |
     An example process that takes a name as input, and echoes
@@ -30,24 +28,13 @@ $graph:
         name: name
         message: message
       run: '#hello-cl'
-      out: [echo]
+      out:
+      - echo
   id: hello
   s:keywords: hello world, example, echo
-
+  s:softwareVersion: 0.1.0
 - class: CommandLineTool
-  id: hello-cl
-  baseCommand: echo
-  s:softwareVersion: 1.0.0
 
-  hints:
-    requirements:
-      DockerRequirement:
-        dockerPull: debian:stretch-slim
-      # cwltool:CUDARequirement:
-      #   cudaVersionMin: "12.0"
-      #   cudaComputeCapability: "7.5"
-      #   cudaDeviceCountMin: 1
-      #   cudaDeviceCountMax: 4
   inputs:
     name:
       type: string
@@ -60,18 +47,26 @@ $graph:
       inputBinding:
         position: 1
 
-  stdout: output.txt
   outputs:
     echo:
       type: File
       outputBinding:
         glob: output.txt
+  stdout: output.txt
 
+  baseCommand: echo
   arguments: []
 
+  hints:
+    requirements:
+      DockerRequirement:
+        dockerPull: debian:stretch-slim
+  id: hello-cl
+  s:softwareVersion: 1.0.0
 $namespaces:
+  cwltool: http://commonwl.org/cwltool#
   s: https://schema.org/
-  cwltool: "http://commonwl.org/cwltool#"
 $schemas:
 - https://schema.org/version/latest/schemaorg-current-https.rdf
 - http://schema.org/version/9.0/schemaorg-current-http.rdf
+cwlVersion: v1.0

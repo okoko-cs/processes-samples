@@ -46,4 +46,5 @@ $graph:
       - class: ResourceRequirement
         coresMin: 1
         ramMin: 100
+  id: revsort-array
 cwlVersion: v1.0
