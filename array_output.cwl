@@ -1,5 +1,4 @@
 #!/usr/bin/env cwl-runner
-cwlVersion: v1.0
 $graph:
 - class: Workflow
   label: This is a touch process
@@ -22,12 +21,10 @@ $graph:
       in:
         touchfiles: touchfiles
       run: '#touch-cl'
-      out: [output]
+      out:
+      - output
   id: touch
-
 - class: CommandLineTool
-  id: touch-cl
-  baseCommand: touch
 
   inputs:
     touchfiles:
@@ -43,4 +40,8 @@ $graph:
         type: array
         items: File
       outputBinding:
-        glob: "*.txt"
+        glob: '*.txt'
+
+  baseCommand: touch
+  id: touch-cl
+cwlVersion: v1.0
