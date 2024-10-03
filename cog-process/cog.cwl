@@ -1,17 +1,13 @@
 #!/usr/bin/env cwl-runner
-cwlVersion: v1.0
 $graph:
 - class: Workflow
-  id: cog
-  s:softwareVersion: 0.1.0
   label: GDAL Cloud Optimized GeoTIFF creation workflow
   doc: |
     The workflow is composed of 2 steps,
     the first one searches for input products
     and the second one creates the COG files.
-  s:keywords: eodag, imagery, search, COG
 
-  requirements: 
+  requirements:
     ScatterFeatureRequirement: {}
 
   inputs:
@@ -19,41 +15,38 @@ $graph:
       label: Bounding box
       doc: Area of interest bounding box
       type: float[]
-    date:
-      label: Date
-      doc: Considered date used to search input products
-      type: string
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
       type: int?
       default: 50
-    provider:
-      label: Provider
-      type: string?
-      default: "cop_dataspace"
-
+    date:
+      label: Date
+      doc: Considered date used to search input products
+      type: string
     product_type:
       label: Product Type
       type: string?
-      default: "S2_MSI_L2A"
-  
+      default: S2_MSI_L2A
+    provider:
+      label: Provider
+      type: string?
+      default: cop_dataspace
+
+  outputs:
+    output_cogs:
+      type: File[]
+      outputSource: node_cog/output_cog
+    thumbnail:
+      type: File
+      outputSource: node_thumbnail/output_file
+
   steps:
-    node_search:
-      in:
-        bounding_box: bounding_box
-        date: date
-        cloud_cover: cloud_cover
-        provider: provider
-        product_type: product_type
-      run: '#eodag-cl'
-      out:
-      - result_files
     node_cog:
-      scatter: input_file_path
       in:
         input_file_path:
           source: node_search/result_files
+      scatter: input_file_path
       run: '#cog-cl'
       out:
       - output_cog
@@ -64,6 +57,16 @@ $graph:
       run: '#merge-cl'
       out:
       - output_file
+    node_search:
+      in:
+        bounding_box: bounding_box
+        cloud_cover: cloud_cover
+        date: date
+        product_type: product_type
+        provider: provider
+      run: '#eodag-cl'
+      out:
+      - result_files
     node_thumbnail:
       in:
         input_file:
@@ -71,23 +74,10 @@ $graph:
       run: '#thumbnail-cl'
       out:
       - output_file
-
-  outputs:
-    output_cogs:
-      type: File[]
-      outputSource: node_cog/output_cog
-    thumbnail:
-      type: File
-      outputSource: node_thumbnail/output_file
-
+  id: cog
+  s:keywords: eodag, imagery, search, COG
+  s:softwareVersion: 0.1.0
 - class: CommandLineTool
-  id: eodag-cl
-  s:softwareVersion: latest
-  # baseCommand is useless as it is the default eodag-search container entrypoint
-
-  hints:
-    DockerRequirement:
-      dockerPull: eodag-search
 
   inputs:
     bounding_box:
@@ -96,13 +86,7 @@ $graph:
       type: float[]
       inputBinding:
         prefix: --bbox
-        itemSeparator: ","
-    date:
-      label: Date
-      doc: Considered date used to search input products
-      type: string
-      inputBinding:
-        prefix: --date
+        itemSeparator: ','
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
@@ -110,66 +94,50 @@ $graph:
       default: 100
       inputBinding:
         prefix: --cloudCover
-    provider:
-      label: Provider
-      doc: |
-        EODAG search provider.
-        See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
-      type: string?
-      default: "cop_dataspace"
+    date:
+      label: Date
+      doc: Considered date used to search input products
+      type: string
       inputBinding:
-        prefix: --provider
+        prefix: --date
     product_type:
       label: Product Type
       doc: |
         EODAG product type to search.
         See https://eodag.readthedocs.io/en/stable/getting_started_guide/product_types.html?highlight=product%20type#product-types-information-csv
       type: string?
-      default: "S2_MSI_L2A"
+      default: S2_MSI_L2A
       inputBinding:
         prefix: --productType
-
-  arguments:
-    # eodag download destination is current execution output dir
-    - prefix: --outputs_prefix
-      valueFrom: $(runtime.outdir)
+    provider:
+      label: Provider
+      doc: |
+        EODAG search provider.
+        See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
+      type: string?
+      default: cop_dataspace
+      inputBinding:
+        prefix: --provider
 
   outputs:
     result_files:
       type: File[]
       outputBinding:
-        glob: 'S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2'
-
-- class: CommandLineTool
-  id: cog-cl
-  s:softwareVersion: latest
+        glob: S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
+  arguments:
+  - prefix: --outputs_prefix
+    valueFrom: $(runtime.outdir)
 
   hints:
     DockerRequirement:
-      dockerPull: osgeo/gdal:alpine-small-3.6.3
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.0
+  id: eodag-cl
+  s:softwareVersion: latest
+- class: CommandLineTool
 
   requirements:
     InlineJavascriptRequirement: {}
 
-  baseCommand: gdal_translate
-
-  arguments:
-    - "-ot"
-    - "Byte"
-    - "-of"
-    - "COG"
-    - "-co"
-    - "BIGTIFF=YES"
-    - "-co"
-    - "NUM_THREADS=ALL_CPUS"
-    - valueFrom: ${ return inputs.input_file_path; }
-    # dst_dataset is input file basename without extension plus suffix and tif extension
-    - valueFrom: ${ return inputs.input_file_path.path.split("/").slice(-1)[0].split(".")[0] + "_cog.tif"; }
-
-  # No binding in input field to avoid adding value to command line.
-  # gdal_translate src_dataset and dst_dataset
-  # are created as arguments upper to manage dst_dataset file name.
-  # Not possible to use InlineJavascriptRequirement in input field default entry
   inputs:
     input_file_path:
       label: A S2 products file
@@ -181,25 +149,26 @@ $graph:
       outputBinding:
         glob: '*.tif'
 
-- class: CommandLineTool
-  id: merge-cl
-  s:softwareVersion: latest
+  baseCommand: gdal_translate
+  arguments:
+  - -ot
+  - Byte
+  - -of
+  - COG
+  - -co
+  - BIGTIFF=YES
+  - -co
+  - NUM_THREADS=ALL_CPUS
+  - valueFrom: ${ return inputs.input_file_path; }
+  - valueFrom: |-
+      ${ return inputs.input_file_path.path.split("/").slice(-1)[0].split(".")[0] + "_cog.tif"; }
 
   hints:
     DockerRequirement:
-      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
-
-  baseCommand: python3
-
-  arguments:
-    - "/usr/bin/gdal_merge.py"
-    - "-o"
-    - "thumbnail.tif"
-    - "-of"
-    - "GTiff"
-    - "-ps"
-    - "256"
-    - "256"
+      dockerPull: osgeo/gdal:alpine-small-3.6.3
+  id: cog-cl
+  s:softwareVersion: latest
+- class: CommandLineTool
 
   inputs:
     input_tifs:
@@ -211,30 +180,25 @@ $graph:
     output_file:
       type: File
       outputBinding:
-        glob: '*.tif'     
+        glob: '*.tif'
 
-- class: CommandLineTool
-  id: thumbnail-cl
-  s:softwareVersion: latest
+  baseCommand: python3
+  arguments:
+  - /usr/bin/gdal_merge.py
+  - -o
+  - thumbnail.tif
+  - -of
+  - GTiff
+  - -ps
+  - '256'
+  - '256'
 
   hints:
     DockerRequirement:
       dockerPull: osgeo/gdal:ubuntu-small-3.6.3
-
-  baseCommand: gdal_translate
-
-  arguments:
-    - "-of"
-    - "PNG"
-    - "-co"
-    - "QUALITY=90"
-    - "-co"
-    - "EXIF_THUMBNAIL=YES"
-    - "-outsize"
-    - "256"
-    - "256"
-    - "-a_nodata"
-    - "0"
+  id: merge-cl
+  s:softwareVersion: latest
+- class: CommandLineTool
 
   inputs:
     input_file:
@@ -251,10 +215,30 @@ $graph:
     output_file:
       type: File
       outputBinding:
-        glob: '*.png'     
+        glob: '*.png'
 
+  baseCommand: gdal_translate
+  arguments:
+  - -of
+  - PNG
+  - -co
+  - QUALITY=90
+  - -co
+  - EXIF_THUMBNAIL=YES
+  - -outsize
+  - '256'
+  - '256'
+  - -a_nodata
+  - '0'
+
+  hints:
+    DockerRequirement:
+      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
+  id: thumbnail-cl
+  s:softwareVersion: latest
 $namespaces:
   s: https://schema.org/
 $schemas:
 - https://schema.org/version/latest/schemaorg-current-https.rdf
 - http://schema.org/version/9.0/schemaorg-current-http.rdf
+cwlVersion: v1.0
