@@ -124,7 +124,10 @@ $graph:
       type: File[]
       outputBinding:
         glob: S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
+
+  baseCommand: eodag-search
   arguments:
+  - search
   - prefix: --outputs_prefix
     valueFrom: $(runtime.outdir)
 
