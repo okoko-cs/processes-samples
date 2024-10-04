@@ -125,14 +125,16 @@ $graph:
       outputBinding:
         glob: S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
 
-  baseCommand: search
+  baseCommand:
+  - eodag-search
+  - search
   arguments:
   - prefix: --outputs_prefix
     valueFrom: $(runtime.outdir)
 
   hints:
     DockerRequirement:
-      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.2
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.3
   id: eodag-cl
   s:softwareVersion: latest
 - class: CommandLineTool
