@@ -132,12 +132,6 @@ $graph:
   - prefix: --outputs_prefix
     valueFrom: $(runtime.outdir)
 
-  requirements:
-    ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 100
-      ramMax: 500
   hints:
     DockerRequirement:
       dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.3
@@ -147,11 +141,6 @@ $graph:
 
   requirements:
     InlineJavascriptRequirement: {}
-    ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 100
-      ramMax: 500
 
   inputs:
     input_file_path:
@@ -208,12 +197,6 @@ $graph:
   - '256'
   - '256'
 
-  requirements:
-    ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 100
-      ramMax: 500
   hints:
     DockerRequirement:
       dockerPull: osgeo/gdal:ubuntu-small-3.6.3
