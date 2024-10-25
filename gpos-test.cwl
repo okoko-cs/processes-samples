@@ -267,7 +267,6 @@ $graph:
     InlineJavascriptRequirement: {}
     DockerRequirement:
       dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-      dockerOutputDirectory: /gpos/workdir
 
   # Entry point
   arguments:
@@ -313,7 +312,6 @@ $graph:
     InlineJavascriptRequirement: {}
     DockerRequirement:
       dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-      dockerOutputDirectory: /gpos/workdir
 
   # Entry point
   arguments:
@@ -355,7 +353,6 @@ $graph:
     InlineJavascriptRequirement: {}
     DockerRequirement:
       dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-      dockerOutputDirectory: /gpos/workdir
 
   # Entry point
   arguments:
