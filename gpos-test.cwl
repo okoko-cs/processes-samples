@@ -218,9 +218,10 @@ $graph:
         preparation_event: preparation_event
       run: '#GenerateJobOrder'
       out:
+        - job_order
         - inputs
         - outputs
-        - job_order
+        - logs
     ipf:
       in:
         job_order:
@@ -237,6 +238,7 @@ $graph:
       run: "#IPF"
       out:
         - ipf_outputs
+        - logs
     upload:
       in:
         job_order:
@@ -246,17 +248,27 @@ $graph:
       run: "#Upload"
       out:
         - report
+        - logs
 
   outputs:
     job_order:
       type: File
       outputSource: generate_job_order/job_order
+    generate_job_order_logs:
+      type: File
+      outputSource: generate_job_order/logs
     ipf_outputs:
       type: Directory
       outputSource: ipf/ipf_outputs
+    ipf_logs:
+      type: File
+      outputSource: ipf/logs
     upload_report:
       type: File
       outputSource: upload/report
+    upload_logs:
+      type: File
+      outputSource: upload/logs
 
 - class: CommandLineTool
   id: GenerateJobOrder
@@ -272,6 +284,7 @@ $graph:
   arguments:
     - prefix: "-x"
       valueFrom: "/generateJobOrder.bash"
+  stdout: generateJobOrder.logs
 
   # No binding in input field to avoid adding value to command line.
   # The catalog event is added as an argument.
@@ -297,6 +310,8 @@ $graph:
       type: Directory
       outputBinding:
         glob: "outputs"
+    logs:
+      type: stdout
 
 - class: CommandLineTool
   id: IPF
@@ -317,6 +332,7 @@ $graph:
   arguments:
     - prefix: "-x"
       valueFrom: "/ipf.bash"
+  stdout: ipf.logs
 
   # No binding in input field to avoid adding value to command line.
   # The catalog event is added as an argument.
@@ -339,6 +355,8 @@ $graph:
       type: Directory
       outputBinding:
         glob: "outputs"
+    logs:
+      type: stdout
 
 - class: CommandLineTool
   id: Upload
@@ -358,6 +376,7 @@ $graph:
   arguments:
     - prefix: "-x"
       valueFrom: "/upload.bash"
+  stdout: upload.logs
 
   # No binding in input field to avoid adding value to command line.
   # The catalog event is added as an argument.
@@ -377,6 +396,8 @@ $graph:
       type: File
       outputBinding:
         glob: "outputs/upload_report.txt"
+    logs:
+      type: stdout
 
 $namespaces:
   s: https://schema.org/
