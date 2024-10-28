@@ -78,7 +78,7 @@ $graph:
                 {
                     "family": "JOB_ORDER",
                     "localPath": "/tmp/workdir/154/JobOrder.154.xml",
-                    "contentRef": "<Ipf_Job_Order>\n    <Ipf_Conf xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"l1JobOrderConf\">\n        <Processor_Name>SIR1LRM</Processor_Name>\n        <Version>7.2</Version>\n        <Order_Type>OFFL</Order_Type>\n        <Logging_Level>INFO</Logging_Level>\n        <Test>false</Test>\n        <Troubleshooting>false</Troubleshooting>\n        <Processing_Station>CSRS</Processing_Station>\n        <Sensing_Time>\n              <Start>20240116_001507000000</Start>\n            <Stop>20240116_002607000000</Stop>\n        </Sensing_Time>\n        <Config_Files>\n            <Geophysical_Constants>/app/data/Geophysical_Constants_5.0.xml</Geophysical_Constants>\n        </Config_Files>\n    </Ipf_Conf>\n    <List_of_Ipf_Procs count=\"3\">\n        <Ipf_Proc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"standardJobOrderProc\">\n            <Task_Name>IPF1_PR_LRM</Task_Name>\n              <Task_Version>03.00</Task_Version>\n            <List_of_Inputs count=\"10\">\n                <Input>\n                    <File_Type>AUX_SEAMPS</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <List_of_File_Names count=\"2\">\n                        <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001.DBL</File_Name>\n                          <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001.DBL</File_Name>\n                    </List_of_File_Names>\n                    <List_of_Time_Intervals count=\"2\">\n                        <Time_Interval>\n                            <Start>20240115_181507000000</Start>\n                            <Stop>20240116_062607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001.DBL</File_Name>\n                        </Time_Interval>\n                        <Time_Interval>\n                            <Start>20240115_181507000000</Start>\n                            <Stop>20240116_062607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001/  CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001.DBL</File_Name>\n                        </Time_Interval>\n                    </List_of_Time_Intervals>\n                </Input>\n                <Input>\n                    <File_Type>AUX_S2PHAS</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <List_of_File_Names count=\"1\">\n                        <File_Name>/tmp/workdir/154/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001.DBL</File_Name>\n                    </List_of_File_Names>\n                    <List_of_Time_Intervals count=\"1\">\n                        <Time_Interval>\n                            <Start>20240116_001507000000</Start>\n                            <Stop>20240116_002607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001.DBL</File_Name>\n                        </Time_Interval>\n                    </List_of_Time_Intervals>\n                </Input>\n            </List_of_Inputs>\n            <List_of_Outputs count=\"2\">\n                <Output mandatory=\"false\">\n                    <File_Type>SIR1LRM_FR</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <File_Name>/tmp/workdir/154/</File_Name>\n                </Output>\n                <Output mandatory=\"true\">\n                    <File_Type>SIR_LRM_1B</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <File_Name>/tmp/workdir/154/</File_Name>\n                </Output>\n            </List_of_Outputs>\n            <Breakpoint xsi:type=\"standardJobOrderBreakpoint\">\n                  <List_of_Brk_Files count=\"0\"/>\n                <Enable>OFF</Enable>\n            </Breakpoint>\n        </Ipf_Proc>\n    </List_of_Ipf_Procs>\n    <Processor_Conf>\n        <File_Name>/usr/local/ipf1VO2.3/processors/config_files/CS_OPER_PCONF_IPF1_20161001T000000_99999999T000000_0001.XML</File_Name>\n    </Processor_Conf>\n</Ipf_Job_Order>\n"
+                    "contentRef": "<Ipf_Job_Order>\n    <Ipf_Conf xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"l1JobOrderConf\">\n        <Processor_Name>SIR1LRM</Processor_Name>\n        <Version>7.2</Version>\n        <Order_Type>OFFL</Order_Type>\n        <Logging_Level>INFO</Logging_Level>\n        <Test>false</Test>\n        <Troubleshooting>false</Troubleshooting>\n        <Processing_Station>CSRS</Processing_Station>\n        <Sensing_Time>\n              <Start>20240116_001507000000</Start>\n            <Stop>20240116_002607000000</Stop>\n        </Sensing_Time>\n        <Config_Files>\n            <Geophysical_Constants>/app/data/Geophysical_Constants_5.0.xml</Geophysical_Constants>\n        </Config_Files>\n    </Ipf_Conf>\n    <List_of_Ipf_Procs count=\"1\">\n        <Ipf_Proc xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"standardJobOrderProc\">\n            <Task_Name>IPF1_PR_LRM</Task_Name>\n              <Task_Version>03.00</Task_Version>\n            <List_of_Inputs count=\"2\">\n                <Input>\n                    <File_Type>AUX_SEAMPS</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <List_of_File_Names count=\"2\">\n                        <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001.DBL</File_Name>\n                          <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001.DBL</File_Name>\n                    </List_of_File_Names>\n                    <List_of_Time_Intervals count=\"2\">\n                        <Time_Interval>\n                            <Start>20240115_181507000000</Start>\n                            <Stop>20240116_062607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001/CS_OPER_AUX_SEAMPS_20240116T000000_20240116T000000_0001.DBL</File_Name>\n                        </Time_Interval>\n                        <Time_Interval>\n                            <Start>20240115_181507000000</Start>\n                            <Stop>20240116_062607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001/  CS_OPER_AUX_SEAMPS_20240116T060000_20240116T060000_0001.DBL</File_Name>\n                        </Time_Interval>\n                    </List_of_Time_Intervals>\n                </Input>\n                <Input>\n                    <File_Type>AUX_S2PHAS</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <List_of_File_Names count=\"1\">\n                        <File_Name>/tmp/workdir/154/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001.DBL</File_Name>\n                    </List_of_File_Names>\n                    <List_of_Time_Intervals count=\"1\">\n                        <Time_Interval>\n                            <Start>20240116_001507000000</Start>\n                            <Stop>20240116_002607000000</Stop>\n                            <File_Name>/tmp/workdir/154/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001/CS_OPER_AUX_S2PHAS_00000000T000000_99999999T999999_0001.DBL</File_Name>\n                        </Time_Interval>\n                    </List_of_Time_Intervals>\n                </Input>\n            </List_of_Inputs>\n            <List_of_Outputs count=\"2\">\n                <Output mandatory=\"false\">\n                    <File_Type>SIR1LRM_FR</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <File_Name>/tmp/workdir/154/</File_Name>\n                </Output>\n                <Output mandatory=\"true\">\n                    <File_Type>SIR_LRM_1B</File_Type>\n                    <File_Name_Type>Physical</File_Name_Type>\n                    <File_Name>/tmp/workdir/154/</File_Name>\n                </Output>\n            </List_of_Outputs>\n            <Breakpoint xsi:type=\"standardJobOrderBreakpoint\">\n                  <List_of_Brk_Files count=\"0\"/>\n                <Enable>OFF</Enable>\n            </Breakpoint>\n        </Ipf_Proc>\n    </List_of_Ipf_Procs>\n    <Processor_Conf>\n        <File_Name>/usr/local/ipf1VO2.3/processors/config_files/CS_OPER_PCONF_IPF1_20161001T000000_99999999T000000_0001.XML</File_Name>\n    </Processor_Conf>\n</Ipf_Job_Order>\n"
                 }
             ],
             "outputs": [
@@ -214,15 +214,22 @@ $graph:
 
   steps:
     generate_job_order:
+      run: "#GenerateJobOrder"
       in:
         preparation_event: preparation_event
-      run: '#GenerateJobOrder'
       out:
-        - job_order
-        - inputs
-        - outputs
         - logs
-    ipf:
+        - job_order
+        - patched_preparation_event
+    download_inputs:
+      run: "#DownloadInputs"
+      in:
+        patched_preparation_event:
+          source: generate_job_order/patched_preparation_event
+      out:
+        - downloaded_inputs
+    ipf_pr_lrm:
+      run: "#IPF1_PR_LRM"
       in:
         job_order:
           source: generate_job_order/job_order
@@ -232,63 +239,103 @@ $graph:
         # These files needs to be specified as output/input to be passed
         # from one step to the next.
         inputs:
-          source: generate_job_order/inputs
-        existing_outputs:
-          source: generate_job_order/outputs
-      run: "#IPF"
+          source: download_inputs/downloaded_inputs
       out:
-        - ipf_outputs
         - logs
-    upload:
+        - ipf_outputs
+    ipf_lrmp:
+      run: "#IPF1_LRMP"
       in:
         job_order:
           source: generate_job_order/job_order
-        outputs:
-          source: ipf/ipf_outputs
-      run: "#Upload"
+        # The working directory will be mounted in read-only mode,
+        # which means that it cannot be used to pass the generated
+        # data products from one step to another.
+        # These files needs to be specified as output/input to be passed
+        # from one step to the next.
+        inputs:
+          source: download_inputs/downloaded_inputs
+        existing_outputs:
+          source: ipf_pr_lrm/ipf_outputs
       out:
-        - report
         - logs
+        - ipf_outputs
+    ipf_pp_lrm:
+      run: "#IPF1_PP_LRM"
+      in:
+        job_order:
+          source: generate_job_order/job_order
+        # The working directory will be mounted in read-only mode,
+        # which means that it cannot be used to pass the generated
+        # data products from one step to another.
+        # These files needs to be specified as output/input to be passed
+        # from one step to the next.
+        inputs:
+          source: download_inputs/downloaded_inputs
+        existing_outputs:
+          source: ipf_lrmp/ipf_outputs
+      out:
+        - logs
+        - ipf_outputs
+    upload:
+      run: "#Upload"
+      in:
+        job_order:
+          source: generate_job_order/job_order
+        existing_outputs:
+          source: ipf_pp_lrm/ipf_outputs
+      out:
+        - logs
+        # Outputs of type Directory is not yet supported.
+        - report
 
   outputs:
-    job_order:
-      type: File
-      outputSource: generate_job_order/job_order
+    # Logs
     generate_job_order_logs:
       type: File
       outputSource: generate_job_order/logs
-    ipf_outputs:
-      type: Directory
-      outputSource: ipf/ipf_outputs
-    ipf_logs:
+    ipf_pr_logs:
       type: File
-      outputSource: ipf/logs
-    upload_report:
+      outputSource: ipf_pr_lrm/logs
+    ipf_lrmp_logs:
       type: File
-      outputSource: upload/report
+      outputSource: ipf_lrmp/logs
+    ipf_pp_logs:
+      type: File
+      outputSource: ipf_pp_lrm/logs
     upload_logs:
       type: File
       outputSource: upload/logs
+    job_order:
+      type: File
+      outputSource: generate_job_order/job_order
+    patched_preparation_event:
+      type: File
+      outputSource: generate_job_order/patched_preparation_event
+    # Outputs of type Directory is not yet supported.
+    inputs:
+      type: Directory
+      outputSource: download_inputs/downloaded_inputs
+    # Outputs of type Directory is not yet supported.
+    ipf_outputs:
+      type: Directory
+      outputSource: ipf_pp_lrm/ipf_outputs
+    upload_report:
+      type: File
+      outputSource: upload/report
 
 - class: CommandLineTool
   id: GenerateJobOrder
   s:softwareVersion: 0.0.1
   baseCommand: /bin/bash
-
   requirements:
     InlineJavascriptRequirement: {}
     DockerRequirement:
       dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-
   # Entry point
   arguments:
-    - prefix: "-x"
-      valueFrom: "/generateJobOrder.bash"
+    - valueFrom: "/generateJobOrder.bash"
   stdout: generateJobOrder.logs
-
-  # No binding in input field to avoid adding value to command line.
-  # The catalog event is added as an argument.
-  # Not possible to use InlineJavascriptRequirement in input field default entry
   inputs:
     preparation_event:
       label: "Input preparation event"
@@ -298,26 +345,75 @@ $graph:
       inputBinding:
         position: 1
   outputs:
+    logs:
+      type: stdout
     job_order:
       type: File
       outputBinding:
         glob: "JobOrder*.xml"
-    inputs:
+    patched_preparation_event:
+      type: File
+      outputBinding:
+        glob: "preparation-event.json"
+
+- class: CommandLineTool
+  id: DownloadInputs
+  s:softwareVersion: 0.0.1
+  baseCommand: /app/start.sh
+  requirements:
+    InlineJavascriptRequirement: {}
+    DockerRequirement:
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/downloader:latest
+  stdout: download.logs
+  inputs:
+    patched_preparation_event:
+      label: "Patched preparation event"
+      doc: "Processing chain input event (patched)"
+      type: File
+      inputBinding:
+        position: 1
+  outputs:
+    logs:
+      type: stdout
+    downloaded_inputs:
       type: Directory
       outputBinding:
         glob: "inputs"
-    outputs:
+
+- class: CommandLineTool
+  id: IPF1_PR_LRM
+  s:softwareVersion: 0.0.1
+  baseCommand: /usr/local/ipf1VO2.3/processors/bin/IPF1_PR_LRM_03_00
+  stdout: ipf_pr_lrm.logs
+  requirements:
+    InitialWorkDirRequirement:
+      listing:
+        - $(inputs.inputs)
+    InlineJavascriptRequirement: {}
+    DockerRequirement:
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/ipf1:latest
+  inputs:
+    job_order:
+      label: "Input job order"
+      doc: "Input job order"
+      type: File
+      inputBinding:
+        position: 1
+    # Omit the binding to not include the working directory to the command line
+    inputs:
+      type: Directory
+  outputs:
+    logs:
+      type: stdout
+    ipf_outputs:
       type: Directory
       outputBinding:
         glob: "outputs"
-    logs:
-      type: stdout
 
 - class: CommandLineTool
-  id: IPF
+  id: IPF1_LRMP
   s:softwareVersion: 0.0.1
-  baseCommand: /bin/bash
-
+  baseCommand: /usr/local/ipf1VO2.3/processors/bin/IPF1_LRMP_03_00
   requirements:
     InitialWorkDirRequirement:
       listing:
@@ -326,17 +422,8 @@ $graph:
           writable: true
     InlineJavascriptRequirement: {}
     DockerRequirement:
-      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-
-  # Entry point
-  arguments:
-    - prefix: "-x"
-      valueFrom: "/ipf.bash"
-  stdout: ipf.logs
-
-  # No binding in input field to avoid adding value to command line.
-  # The catalog event is added as an argument.
-  # Not possible to use InlineJavascriptRequirement in input field default entry
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/ipf1:latest
+  stdout: ipf_lrmp.logs
   inputs:
     job_order:
       label: "Input job order"
@@ -351,36 +438,27 @@ $graph:
     existing_outputs:
       type: Directory
   outputs:
+    logs:
+      type: stdout
     ipf_outputs:
       type: Directory
       outputBinding:
         glob: "outputs"
-    logs:
-      type: stdout
 
 - class: CommandLineTool
-  id: Upload
+  id: IPF1_PP_LRM
   s:softwareVersion: 0.0.1
-  baseCommand: /bin/bash
-
+  baseCommand: /usr/local/ipf1VO2.3/processors/bin/IPF1_PP_LRM_03_01
   requirements:
     InitialWorkDirRequirement:
       listing:
-        - entry: $(inputs.outputs)
+        - $(inputs.inputs)
+        - entry: $(inputs.existing_outputs)
           writable: true
     InlineJavascriptRequirement: {}
     DockerRequirement:
-      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
-
-  # Entry point
-  arguments:
-    - prefix: "-x"
-      valueFrom: "/upload.bash"
-  stdout: upload.logs
-
-  # No binding in input field to avoid adding value to command line.
-  # The catalog event is added as an argument.
-  # Not possible to use InlineJavascriptRequirement in input field default entry
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/ipf1:latest
+  stdout: ipf_pp_lrm.logs
   inputs:
     job_order:
       label: "Input job order"
@@ -389,15 +467,53 @@ $graph:
       inputBinding:
         position: 1
     # Omit the binding to not include the working directory to the command line
-    outputs:
+    inputs:
+      type: Directory
+    # Omit the binding to not include the working directory to the command line
+    existing_outputs:
       type: Directory
   outputs:
+    logs:
+      type: stdout
+    ipf_outputs:
+      type: Directory
+      outputBinding:
+        glob: "outputs"
+
+- class: CommandLineTool
+  id: Upload
+  s:softwareVersion: 0.0.1
+  baseCommand: /bin/bash
+  requirements:
+    InitialWorkDirRequirement:
+      listing:
+        - entry: $(inputs.existing_outputs)
+          writable: true
+    InlineJavascriptRequirement: {}
+    DockerRequirement:
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/gpos/mock-app:latest
+
+  # Entry point
+  arguments:
+    - valueFrom: "/upload.bash"
+  stdout: upload.logs
+  inputs:
+    job_order:
+      label: "Input job order"
+      doc: "Input job order"
+      type: File
+      inputBinding:
+        position: 1
+    # Omit the binding to not include the working directory to the command line
+    existing_outputs:
+      type: Directory
+  outputs:
+    logs:
+      type: stdout
     report:
       type: File
       outputBinding:
         glob: "outputs/upload_report.txt"
-    logs:
-      type: stdout
 
 $namespaces:
   s: https://schema.org/
