@@ -532,6 +532,8 @@ $graph:
         ipf_workdir:
           source: generate_job_order/ipf_workdir
       out:
+        - logs
+        # Outputs of type Directory is not yet supported.
         - ipf_workdir
     ipf_pr_lrm:
       run: "#IPF1_PR_LRM"
@@ -600,6 +602,9 @@ $graph:
     generate_job_order_logs:
       type: File
       outputSource: generate_job_order/logs
+    download_logs:
+      type: File
+      outputSource: download_inputs/logs
     ipf_pr_logs:
       type: File
       outputSource: ipf_pr_lrm/logs
