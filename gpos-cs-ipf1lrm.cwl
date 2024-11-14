@@ -2,11 +2,11 @@
 cwlVersion: v1.0
 $graph:
 - class: Workflow
-  id: gpos_lrm_workflow
+  id: gpos_cs_lrm1_workflow
   s:softwareVersion: 0.1.0
-  label: GPOS LRM workflow
-  doc: GPOS CS LRM CWL workflow
-  s:keywords: GPOS, PoC
+  label: GPOS CS LRM1 workflow
+  doc: GPOS Cryosat IPF 1 LRM CWL workflow
+  s:keywords: GPOS, Cryosat, LRM1, PoC
 
   requirements:
     ScatterFeatureRequirement: {}
