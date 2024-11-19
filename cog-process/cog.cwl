@@ -126,7 +126,7 @@ $graph:
         glob: S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
 
   baseCommand:
-  - eodag-search
+  - /home/app/.local/bin/eodag-search
   - search
   arguments:
   - prefix: --outputs_prefix
