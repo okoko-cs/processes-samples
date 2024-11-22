@@ -87,7 +87,7 @@ $graph:
 
   hints:
     DockerRequirement:
-      dockerPull: eodag-search
+      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.0
 
   inputs:
     bounding_box:
