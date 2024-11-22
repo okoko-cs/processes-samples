@@ -5,7 +5,8 @@ $graph:
   doc: |
     The workflow is composed of 2 steps,
     the first one searches for input products
-    and the second one creates the COG files.
+    and the second one creates the COG files
+    with improved search step.
 
   requirements:
     ScatterFeatureRequirement: {}
