@@ -127,7 +127,7 @@ $graph:
         glob: S2*/**/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
 
   baseCommand:
-  - /home/app/.local/bin/eodag-search
+  - eodag-search
   - search
   arguments:
   - prefix: --outputs_prefix
@@ -135,7 +135,8 @@ $graph:
 
   hints:
     DockerRequirement:
-      dockerPull: 643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.4
+      dockerPull: |-
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.5-beta
   id: eodag-cl
   s:softwareVersion: latest
 - class: CommandLineTool
