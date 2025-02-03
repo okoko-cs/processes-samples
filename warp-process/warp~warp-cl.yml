@@ -1,4 +1,0 @@
-epsg_code: "EPSG:3857"
-input_dirs:
-  - class: Directory
-    path: /tmp/cwltool_run/input
