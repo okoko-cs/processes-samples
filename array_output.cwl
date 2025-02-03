@@ -2,6 +2,7 @@
 $graph:
 - class: Workflow
   label: This is a touch process
+  doc: This process will run a bash touch on each input file.
 
   inputs:
     touchfiles:
@@ -24,6 +25,9 @@ $graph:
       out:
       - output
   id: touch
+  s:keywords: test, array, touch
+  s:softwareVersion: 0.1.0
+
 - class: CommandLineTool
 
   inputs:
@@ -45,3 +49,6 @@ $graph:
   baseCommand: touch
   id: touch-cl
 cwlVersion: v1.0
+
+$namespaces:
+  s: https://schema.org/

@@ -2,11 +2,10 @@
 cwlVersion: v1.0
 $graph:
 - class: Workflow
-  label: This is a basic echo process
+  label: A bounding box echo process
   doc: |
-    An example process that takes a name as input, and echoes
-    it back as output. Intended to demonstrate a simple
-    process with a single literal input.
+    Get bounding box array of floats
+    and echo it.
 
   inputs:
     bbox:
@@ -24,6 +23,8 @@ $graph:
       run: '#hello-cl'
       out: [echo]
   id: hello
+  s:keywords: test, array, bbox
+  s:softwareVersion: 0.1.0
 
 - class: CommandLineTool
   id: hello-cl

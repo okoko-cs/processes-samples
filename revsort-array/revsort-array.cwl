@@ -1,7 +1,8 @@
-#!/usr/bin/env cwl-runner
+  #!/usr/bin/env cwl-runner
 
 $graph:
 - class: Workflow
+  label: Reverse and sort
   doc: Reverse the lines in a document, then sort those lines.
 
   requirements:
@@ -47,6 +48,8 @@ $graph:
         coresMin: 1
         ramMin: 100
   id: revsort-array
+  s:keywords: test, bash, files, sort, reverse
+  s:softwareVersion: 0.1.0
 - class: CommandLineTool
   doc: Reverse each line using the `rev` command
 
@@ -98,3 +101,6 @@ $graph:
   baseCommand: sort
   id: sort-cl
 cwlVersion: v1.0
+
+$namespaces:
+  s: https://schema.org/

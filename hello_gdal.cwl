@@ -4,12 +4,10 @@ $graph:
 - class: Workflow
   id: hello
   s:softwareVersion: 0.1.0
-  s:keywords: hello world, example, echo
-  label: This is a basic echo process
+  s:keywords: example, echo, gdal, info, test
+  label: Run gdal version
   doc: |
-    An example process that takes a name as input, and echoes
-    it back as output. Intended to demonstrate a simple 
-    process with a single literal input.
+    A test process that runs gdalinfo --version
 
   inputs:
     optional_input:

@@ -6,6 +6,10 @@
 $graph:
 - class: Workflow
   id: wf
+  label: Test sharing a working directory
+  doc: Creates a big file, copies it to a folder, creates a file in the folder, sleeps for 3 seconds, and lists the folder.
+  s:keywords: test, big, shared folder
+  s:softwareVersion: 0.1.0
 
   inputs: []
 

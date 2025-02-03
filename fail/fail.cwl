@@ -2,7 +2,8 @@
 
 $graph:
 - class: Workflow
-  doc: Run failtool which will fail
+  label: A test failing process
+  doc: Run a command that fails
 
   inputs:
     input:
@@ -23,6 +24,9 @@ $graph:
       out:
       - output
   id: fail
+  s:keywords: test, fail, bash
+  s:softwareVersion: 0.1.0
+
 - class: CommandLineTool
   doc: Fail example
 
@@ -47,3 +51,6 @@ $graph:
   - /foo
   id: fail-cl
 cwlVersion: v1.0
+
+$namespaces:
+  s: https://schema.org/

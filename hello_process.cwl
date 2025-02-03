@@ -1,7 +1,7 @@
 #!/usr/bin/env cwl-runner
 $graph:
 - class: Workflow
-  label: This is a basic echo process
+  label: A basic echo process
   doc: |
     An example process that takes a name as input, and echoes
     it back as output. Intended to demonstrate a simple 
