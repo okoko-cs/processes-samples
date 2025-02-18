@@ -4,7 +4,7 @@ $graph:
   label: A basic echo process
   doc: |
     An example process that takes a name as input, and echoes
-    it back as output. Intended to demonstrate a simple 
+    it back as output. Intended to demonstrate a simple
     process with a single literal input.
 
   inputs:
@@ -58,9 +58,8 @@ $graph:
   arguments: []
 
   hints:
-    requirements:
-      DockerRequirement:
-        dockerPull: debian:stretch-slim
+    DockerRequirement:
+      dockerPull: debian:stretch-slim
   id: hello-cl
   s:softwareVersion: 1.0.0
 $namespaces:
