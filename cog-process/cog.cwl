@@ -130,7 +130,7 @@ $graph:
   - eodag-search
   - search
   arguments:
-  - prefix: --outputs_prefix
+  - prefix: --output_dir
     valueFrom: $(runtime.outdir)
 
   hints:

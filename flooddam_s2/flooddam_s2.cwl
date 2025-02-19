@@ -38,7 +38,7 @@ $graph:
 
   arguments:
     # eodag download destination is current execution output dir
-    - "--outputs_prefix"
+    - "--output_dir"
     - $(runtime.outdir)
     # hard coded eodag search parameters related to current process
     - "--provider"
