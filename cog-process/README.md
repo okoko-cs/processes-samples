@@ -24,12 +24,12 @@ gdal_translate \
 mkdir -p /tmp/cwltool_run/input /tmp/cwltool_run/output
 
 # Run eodag command line
-PROVIDER_USERNAME=CHANGE_ME \
-PROVIDER_PASSWORD=CHANGE_ME \
+EODAG__COP_DATASPACE__AUTH__CREDENTIALS__USERNAME=CHANGE_ME \
+EODAG__COP_DATASPACE__AUTH__CREDENTIALS__PASSWORD=CHANGE_ME \
 cwltool \
     --leave-tmpdir \
-    --preserve-environment PROVIDER_USERNAME \
-    --preserve-environment PROVIDER_PASSWORD \
+    --preserve-environment EODAG__COP_DATASPACE__AUTH__CREDENTIALS__USERNAME \
+    --preserve-environment EODAG__COP_DATASPACE__AUTH__CREDENTIALS__PASSWORD \
     --outdir /tmp/cwltool_run/input \
     cog.cwl#eodag-cl cog\~eodag-cl.yml
 
@@ -54,11 +54,11 @@ cwltool \
     cog\~thumbnail-cl.yml
 
 # Run full workflow
-PROVIDER_USERNAME=CHANGE_ME \
-PROVIDER_PASSWORD=CHANGE_ME \
+EODAG__COP_DATASPACE__AUTH__CREDENTIALS__USERNAME=CHANGE_ME \
+EODAG__COP_DATASPACE__AUTH__CREDENTIALS__PASSWORD=CHANGE_ME \
 cwltool \
-    --preserve-environment PROVIDER_USERNAME \
-    --preserve-environment PROVIDER_PASSWORD \
+    --preserve-environment EODAG__COP_DATASPACE__AUTH__CREDENTIALS__USERNAME \
+    --preserve-environment EODAG__COP_DATASPACE__AUTH__CREDENTIALS__PASSWORD \
     --outdir /tmp/cwltool_run/output \
     cog.cwl#cog \
     cog\~eodag-cl.yml
