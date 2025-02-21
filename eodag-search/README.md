@@ -13,5 +13,5 @@ cwltool \
     --outdir /tmp \
     --preserve-environment EODAG__STAC__AUTH__CREDENTIALS__AWS_ACCESS_KEY_ID \
     --preserve-environment EODAG__STAC__AUTH__CREDENTIALS__AWS_SECRET_ACCESS_KEY \
-    eodag-search.cwl#eodag-cl eodag-search.yaml
+    eodag-search.cwl#eodag-search eodag-search.yaml
 ```
