@@ -1,5 +1,9 @@
 # Eodag-search CWL example
 
+A CWL using
+[eodag-search](https://gitlab.si.c-s.fr/space_applications/process-services/eodag-search)
+tool.
+
 Run with:
 
 ```sh
