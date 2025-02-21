@@ -69,7 +69,7 @@ $graph:
   hints:
     DockerRequirement:
       dockerPull: |-
-        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.2.1
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.2.2
 
   requirements:
     InlineJavascriptRequirement: {}
