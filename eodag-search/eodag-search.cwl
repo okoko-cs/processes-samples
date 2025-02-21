@@ -40,7 +40,8 @@ $graph:
     output_glob:
       label: Output glob
       doc: Glob pattern to search for output files
-      type: string
+      type: string?
+      default: '**/*'
 
   outputs:
     result_files:
