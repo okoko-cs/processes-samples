@@ -28,11 +28,11 @@ $graph:
     bounding_box:
       label: Bounding box
       doc: Area of interest bounding box
-      type: float[]
+      type: float[]?
     date:
       label: Date
       doc: Considered date used to search input products
-      type: string
+      type: string?
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
