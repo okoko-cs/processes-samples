@@ -1,0 +1,4 @@
+stac_url: https://eoapi.p2.csgroup.space/stac/search
+s3_url: https://s3.sbg.io.cloud.ovh.net
+product_type: extreme-xp-datasets~nimes
+output_glob: "**/*.tar.gz"
