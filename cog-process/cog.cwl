@@ -25,6 +25,7 @@ $graph:
       label: Date
       doc: Considered date used to search input products
       type: string
+      json-schema:format: date
     product_type:
       label: Product Type
       type: string?
@@ -99,6 +100,7 @@ $graph:
       label: Date
       doc: Considered date used to search input products
       type: string
+      json-schema:format: date
       inputBinding:
         prefix: --date
     product_type:
@@ -244,6 +246,7 @@ $graph:
   s:softwareVersion: latest
 $namespaces:
   s: https://schema.org/
+  json-schema: https://json-schema.org/
 $schemas:
 - https://schema.org/version/latest/schemaorg-current-https.rdf
 - http://schema.org/version/9.0/schemaorg-current-http.rdf
