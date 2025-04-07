@@ -35,7 +35,11 @@ $graph:
   hints:
     DockerRequirement:
       dockerPull: nvidia/cuda:12.3.1-base-ubuntu22.04
-
+    cwltool:CUDARequirement:
+      cudaVersionMin: "12.0"
+      cudaComputeCapability: "7.5"
+      cudaDeviceCountMin: 1
+      cudaDeviceCountMax: 4
   inputs: []
 
   outputs:
