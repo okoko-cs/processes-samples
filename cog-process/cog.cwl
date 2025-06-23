@@ -138,7 +138,7 @@ $graph:
   hints:
     DockerRequirement:
       dockerPull: |-
-        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.1.6
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.3.0
   id: eodag-cl
   s:softwareVersion: latest
 - class: CommandLineTool
