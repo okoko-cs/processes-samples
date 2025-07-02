@@ -39,6 +39,7 @@ $graph:
     id: inference
     label: Flood detection model inference
     doc: Run flood detection model inference image
+    baseCommand: ["python3", "/app/inference.py", "/app/model.onnx"]
     arguments: ["--stac-output"]
     hints:
       DockerRequirement:
