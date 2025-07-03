@@ -1,12 +1,19 @@
 #!/usr/bin/env cwl-runner
+cwlVersion: v1.0
 $graph:
 - class: Workflow
+  id: cog
+  s:keywords: eodag, imagery, search, COG
+  s:softwareVersion: 0.1.0
+
   label: GDAL Cloud Optimized GeoTIFF creation workflow
   doc: |
-    The workflow is composed of 2 steps,
+    The workflow is composed of 5 steps,
     the first one searches for input products
-    and the second one creates the COG files
-    with improved search step.
+    and the second one downloads the input files.
+    Then each input file is converted to a COG file.
+    Finally, the COG files are merged into a single file
+    and a thumbnail is created from the merged file.
 
   requirements:
     ScatterFeatureRequirement: {}
@@ -21,35 +28,68 @@ $graph:
       doc: Allowed cloud cover in processing input products
       type: int?
       default: 50
-    start_date:
-      label: Start Date
+    date_start:
+      label: Date start
       doc: Considered start date used to search input products
       type: string
       json-schema:format: date
-    end_date:
-      label: End Date
+    date_end:
+      label: Date end
       doc: Considered end date used to search input products
       type: string
       json-schema:format: date
     product_type:
       label: Product Type
+      doc: Type of product to search for
       type: string?
       default: S2_MSI_L2A
     provider:
       label: Provider
+      doc: EODAG search provider.
       type: string?
       default: cop_dataspace
 
   outputs:
     output_cogs:
+      label: COG files
+      doc: List of COG files created from input products
       type: File[]
       outputSource: node_cog/output_cog
     thumbnail:
+      label: Thumbnail
+      doc: Thumbnail created from merged COG files
       type: File
       outputSource: node_thumbnail/output_file
 
   steps:
+    node_search:
+      label: EODAG search
+      doc: |
+        EODAG search step to search for input products.
+      in:
+        bounding_box: bounding_box
+        cloud_cover: cloud_cover
+        date_start: date_start
+        date_end: date_end
+        product_type: product_type
+        provider: provider
+      run: '#eodag-search-cl'
+      out:
+      - search_results_file
+    node_download:
+      label: EODAG download
+      doc: |
+        EODAG download step to download products from EODAG search results.
+      in:
+        search_results_file:
+          source: node_search/search_results_file
+      run: '#eodag-download-cl'
+      out:
+      - result_files
     node_cog:
+      label: COG creation
+      doc: |
+        COG creation step to convert input files to Cloud Optimized GeoTIFF format.
       in:
         input_file_path:
           source: node_download/result_files
@@ -58,41 +98,47 @@ $graph:
       out:
       - output_cog
     node_merge:
+      label: COG merge
+      doc: |
+        COG merge step to merge all COG files into a single file.
       in:
         input_tifs:
           source: node_cog/output_cog
       run: '#merge-cl'
       out:
       - output_file
-    node_search:
-      in:
-        bounding_box: bounding_box
-        cloud_cover: cloud_cover
-        start_date: start_date
-        end_date: end_date
-        product_type: product_type
-        provider: provider
-      run: '#eodag-cl'
-      out:
-      - search_results_file
-    node_download:
-      in:
-        search_results_file:
-          source: node_search/search_results_file
-      run: '#eodag-dwl-cl'
-      out:
-      - result_files
     node_thumbnail:
+      label: Thumbnail creation
+      doc: |
+        Thumbnail creation step to create a thumbnail from the merged COG files.
       in:
         input_file:
           source: node_merge/output_file
       run: '#thumbnail-cl'
       out:
       - output_file
-  id: cog
-  s:keywords: eodag, imagery, search, COG
-  s:softwareVersion: 0.1.0
+
 - class: CommandLineTool
+  id: eodag-search-cl
+  s:softwareVersion: latest
+
+  requirements:
+    InlineJavascriptRequirement: {}
+
+  hints:
+    DockerRequirement:
+      dockerPull: |-
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
+
+  baseCommand: [eodag, -vvv, search]
+
+  arguments:
+  - prefix: --storage
+    valueFrom: search_results.geojson
+  - prefix: -q
+    valueFrom: $('provider=' + inputs.provider)
+  - prefix: --cruncher
+    valueFrom: FilterLatestIntersect
 
   inputs:
     bounding_box:
@@ -108,15 +154,15 @@ $graph:
       default: 100
       inputBinding:
         prefix: --cloudCover
-    start_date:
-      label: Start date
+    date_start:
+      label: Date start
       doc: Considered start date used to search input products
       type: string
       json-schema:format: date
       inputBinding:
         prefix: --start
-    end_date: 
-      label: End date
+    date_end:
+      label: Date end
       doc: Considered end date used to search input products
       type: string
       json-schema:format: date
@@ -146,27 +192,10 @@ $graph:
       outputBinding:
         glob: search_results.geojson
 
-  baseCommand: [eodag, -vvv, search]
-  arguments:
-  - prefix: --storage
-    valueFrom: search_results.geojson
-  - prefix: -q
-    valueFrom: $('provider=' + inputs.provider)
-  - prefix: --cruncher
-    valueFrom: FilterLatestIntersect
-
-  requirements:
-    InlineJavascriptRequirement: {}
-  hints:
-    DockerRequirement:
-      dockerPull: |-
-        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
-  id: eodag-cl
-  s:softwareVersion: latest
-
 - class: CommandLineTool
-  id: eodag-dwl-cl
+  id: eodag-download-cl
   s:softwareVersion: latest
+
   label: EODAG download tool
   doc: |
     EODAG download tool to download products from EODAG search results.
@@ -175,7 +204,9 @@ $graph:
     DockerRequirement:
       dockerPull: |-
         643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
+
   baseCommand: [eodag, -vvv, download]
+
   arguments:
   - prefix: --output-dir
     valueFrom: $(runtime.outdir)
@@ -185,6 +216,7 @@ $graph:
       type: File
       inputBinding:
         prefix: --search-results
+
   outputs:
     result_files:
       type: File[]
@@ -192,22 +224,18 @@ $graph:
         glob: S2*/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
 
 - class: CommandLineTool
+  id: cog-cl
+  s:softwareVersion: latest
 
   requirements:
     InlineJavascriptRequirement: {}
 
-  inputs:
-    input_file_path:
-      label: A S2 products file
-      type: File
-
-  outputs:
-    output_cog:
-      type: File
-      outputBinding:
-        glob: '*.tif'
+  hints:
+    DockerRequirement:
+      dockerPull: osgeo/gdal:alpine-small-3.6.3
 
   baseCommand: gdal_translate
+
   arguments:
   - -ot
   - Byte
@@ -221,12 +249,36 @@ $graph:
   - valueFrom: |-
       ${ return inputs.input_file_path.path.split("/").slice(-1)[0].split(".")[0] + "_cog.tif"; }
 
+  inputs:
+    input_file_path:
+      label: A S2 products file
+      type: File
+
+  outputs:
+    output_cog:
+      type: File
+      outputBinding:
+        glob: '*.tif'
+
+- class: CommandLineTool
+  id: merge-cl
+  s:softwareVersion: latest
+
   hints:
     DockerRequirement:
-      dockerPull: osgeo/gdal:alpine-small-3.6.3
-  id: cog-cl
-  s:softwareVersion: latest
-- class: CommandLineTool
+      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
+
+  baseCommand: python3
+
+  arguments:
+  - /usr/bin/gdal_merge.py
+  - -o
+  - thumbnail.tif
+  - -of
+  - GTiff
+  - -ps
+  - '256'
+  - '256'
 
   inputs:
     input_tifs:
@@ -240,23 +292,28 @@ $graph:
       outputBinding:
         glob: '*.tif'
 
-  baseCommand: python3
-  arguments:
-  - /usr/bin/gdal_merge.py
-  - -o
-  - thumbnail.tif
-  - -of
-  - GTiff
-  - -ps
-  - '256'
-  - '256'
+- class: CommandLineTool
+  id: thumbnail-cl
+  s:softwareVersion: latest
 
   hints:
     DockerRequirement:
       dockerPull: osgeo/gdal:ubuntu-small-3.6.3
-  id: merge-cl
-  s:softwareVersion: latest
-- class: CommandLineTool
+
+  baseCommand: gdal_translate
+
+  arguments:
+  - -of
+  - PNG
+  - -co
+  - QUALITY=90
+  - -co
+  - EXIF_THUMBNAIL=YES
+  - -outsize
+  - '256'
+  - '256'
+  - -a_nodata
+  - '0'
 
   inputs:
     input_file:
@@ -275,26 +332,6 @@ $graph:
       outputBinding:
         glob: '*.png'
 
-  baseCommand: gdal_translate
-  arguments:
-  - -of
-  - PNG
-  - -co
-  - QUALITY=90
-  - -co
-  - EXIF_THUMBNAIL=YES
-  - -outsize
-  - '256'
-  - '256'
-  - -a_nodata
-  - '0'
-
-  hints:
-    DockerRequirement:
-      dockerPull: osgeo/gdal:ubuntu-small-3.6.3
-  id: thumbnail-cl
-  s:softwareVersion: latest
 $namespaces:
   s: https://schema.org/
   json-schema: https://json-schema.org/
-cwlVersion: v1.0
