@@ -1,3 +1,4 @@
 bounding_box: [-1.554565, 43.417019, -1.257935, 43.58437] # 1 search result
 # bounding_box: [-1.788025, 43.291201, -1.172791, 43.662905] # 2 search results
-date: "2024-06-05"
+start_date: "2024-06-05"
+end_date: "2024-06-10"

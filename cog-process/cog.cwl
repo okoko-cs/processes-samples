@@ -21,9 +21,14 @@ $graph:
       doc: Allowed cloud cover in processing input products
       type: int?
       default: 50
-    date:
-      label: Date
-      doc: Considered date used to search input products
+    start_date:
+      label: Start Date
+      doc: Considered start date used to search input products
+      type: string
+      json-schema:format: date
+    end_date:
+      label: End Date
+      doc: Considered end date used to search input products
       type: string
       json-schema:format: date
     product_type:
@@ -47,7 +52,7 @@ $graph:
     node_cog:
       in:
         input_file_path:
-          source: node_search/result_files
+          source: node_download/result_files
       scatter: input_file_path
       run: '#cog-cl'
       out:
@@ -63,10 +68,18 @@ $graph:
       in:
         bounding_box: bounding_box
         cloud_cover: cloud_cover
-        date: date
+        start_date: start_date
+        end_date: end_date
         product_type: product_type
         provider: provider
       run: '#eodag-cl'
+      out:
+      - search_results_file
+    node_download:
+      in:
+        search_results_file:
+          source: node_search/search_results_file
+      run: '#eodag-dwl-cl'
       out:
       - result_files
     node_thumbnail:
@@ -87,8 +100,7 @@ $graph:
       doc: Area of interest bounding box
       type: float[]
       inputBinding:
-        prefix: --bbox
-        itemSeparator: ','
+        prefix: --box
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
@@ -96,13 +108,20 @@ $graph:
       default: 100
       inputBinding:
         prefix: --cloudCover
-    date:
-      label: Date
-      doc: Considered date used to search input products
+    start_date:
+      label: Start date
+      doc: Considered start date used to search input products
       type: string
       json-schema:format: date
       inputBinding:
-        prefix: --date
+        prefix: --start
+    end_date: 
+      label: End date
+      doc: Considered end date used to search input products
+      type: string
+      json-schema:format: date
+      inputBinding:
+        prefix: --end
     product_type:
       label: Product Type
       doc: |
@@ -119,28 +138,59 @@ $graph:
         See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
       type: string?
       default: cop_dataspace
-      inputBinding:
-        prefix: --provider
+      inputBinding: null
 
+  outputs:
+    search_results_file:
+      type: File
+      outputBinding:
+        glob: search_results.geojson
+
+  baseCommand: [eodag, -vvv, search]
+  arguments:
+  - prefix: --storage
+    valueFrom: search_results.geojson
+  - prefix: -q
+    valueFrom: $('provider=' + inputs.provider)
+  - prefix: --cruncher
+    valueFrom: FilterLatestIntersect
+
+  requirements:
+    InlineJavascriptRequirement: {}
+  hints:
+    DockerRequirement:
+      dockerPull: |-
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
+  id: eodag-cl
+  s:softwareVersion: latest
+
+- class: CommandLineTool
+  id: eodag-dwl-cl
+  s:softwareVersion: latest
+  label: EODAG download tool
+  doc: |
+    EODAG download tool to download products from EODAG search results.
+
+  hints:
+    DockerRequirement:
+      dockerPull: |-
+        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
+  baseCommand: [eodag, -vvv, download]
+  arguments:
+  - prefix: --output-dir
+    valueFrom: $(runtime.outdir)
+
+  inputs:
+    search_results_file:
+      type: File
+      inputBinding:
+        prefix: --search-results
   outputs:
     result_files:
       type: File[]
       outputBinding:
         glob: S2*/GRANULE/**/IMG_DATA/R60m/*_TCI_60m.jp2
 
-  baseCommand:
-  - eodag-search
-  - search
-  arguments:
-  - prefix: --output_dir
-    valueFrom: $(runtime.outdir)
-
-  hints:
-    DockerRequirement:
-      dockerPull: |-
-        643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag-search:0.3.0
-  id: eodag-cl
-  s:softwareVersion: latest
 - class: CommandLineTool
 
   requirements:
