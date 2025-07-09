@@ -23,6 +23,10 @@ $graph:
       run: '#sleep-cl'
       out: []
 
+  hints:
+    - class: FlavorInfo
+      flavors: ["kubernetes"]
+
 - class: CommandLineTool
   id: sleep-cl
 
