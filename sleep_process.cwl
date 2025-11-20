@@ -29,6 +29,10 @@ $graph:
   baseCommand: sleep
   arguments: []
 
+  requirements:
+    cwltool:ShmSize:
+      shmSize: 128m
+
   inputs:
     duration:
       type: int
