@@ -34,7 +34,7 @@ $graph:
 
   requirements:
     DockerRequirement:
-      dockerPull: nvidia/cuda:12.3.1-cudnn8-runtime-ubuntu22.04
+      dockerPull: nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
     cwltool:CUDARequirement:
       cudaVersionMin: "12.0"
       cudaComputeCapability: "7.5"
