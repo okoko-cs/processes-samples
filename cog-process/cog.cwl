@@ -17,17 +17,23 @@ $graph:
 
   requirements:
     ScatterFeatureRequirement: {}
+    SchemaDefRequirement:
+      types:
+        - $import: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml
 
   inputs:
     bounding_box:
       label: Bounding box
       doc: Area of interest bounding box
-      type: float[]
+      type: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml#BBox
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
-      type: int?
+      type: int
       default: 50
+      json-schema:schema:
+        minimum: 0
+        maximum: 100
     date_start:
       label: Date start
       doc: Considered start date used to search input products
