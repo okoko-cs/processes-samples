@@ -1,5 +1,5 @@
 #!/usr/bin/env cwl-runner
-cwlVersion: v1.0
+cwlVersion: v1.2
 $graph:
 - class: Workflow
   id: cog
@@ -17,6 +17,8 @@ $graph:
 
   requirements:
     ScatterFeatureRequirement: {}
+    StepInputExpressionRequirement : {}
+    InlineJavascriptRequirement: {}
     SchemaDefRequirement:
       types:
         - $import: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml
@@ -73,7 +75,9 @@ $graph:
       doc: |
         EODAG search step to search for input products.
       in:
-        bounding_box: bounding_box
+        bounding_box:
+          source: bounding_box
+          valueFrom: $(self.bbox)
         cloud_cover: cloud_cover
         date_start: date_start
         date_end: date_end
