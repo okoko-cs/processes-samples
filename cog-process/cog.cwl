@@ -21,13 +21,13 @@ $graph:
     InlineJavascriptRequirement: {}
     SchemaDefRequirement:
       types:
-        - $import: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml
+        - $import: https://raw.githubusercontent.com/eoap/schemas/main/ogc.yaml
 
   inputs:
     bounding_box:
       label: Bounding box
       doc: Area of interest bounding box
-      type: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml#BBox
+      type: https://raw.githubusercontent.com/eoap/schemas/main/ogc.yaml#BBox
     cloud_cover:
       label: Cloud cover
       doc: Allowed cloud cover in processing input products
