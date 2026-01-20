@@ -54,12 +54,14 @@ $graph:
         glob: output.txt
   stdout: output.txt
 
-  baseCommand: echo
-  arguments: []
-
-  hints:
+  requirements:
     DockerRequirement:
-      dockerPull: debian:stretch-slim
+      dockerPull: ubuntu:latest
+    EnvVarRequirement:
+      envDef:
+        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+  baseCommand: echo
+
   id: hello-cl
   s:softwareVersion: 1.0.0
 $namespaces:
