@@ -10,6 +10,15 @@ $graph:
     size_mb:
       type: int
       default: 1
+    block_size:
+      type:
+        type: enum
+        symbols:
+        - "1K"
+        - "1M"
+        - "10M"
+        - "100M"
+      default: "1M"
 
   outputs:
     echo:
@@ -20,6 +29,7 @@ $graph:
     node_dd:
       in:
         size_mb: size_mb
+        block_size: block_size
       run: '#dd-cl'
       out:
       - output_file
@@ -36,8 +46,20 @@ $graph:
   arguments:
   - if=/dev/urandom
   - of=big.file
-  - bs=1M
   inputs:
+    block_size:
+      type:
+        type: enum
+        symbols:
+        - "1"
+        - "1K"
+        - "1M"
+        - "10M"
+        - "100M"
+      inputBinding:
+        prefix: "bs="
+        separate: false
+      default: "1M"
     size_mb:
       type: int
       inputBinding:
