@@ -1,11 +1,27 @@
 #!/usr/bin/env cwl-runner
+cwlVersion: v1.0
+
+$namespaces:
+  s: "https://schema.org/"
+  cwltool: "http://commonwl.org/cwltool#"
+$schemas:
+  - "http://schema.org/version/latest/schemaorg-current-http.rdf"
+
 $graph:
 - class: Workflow
+  id: hello
+  s:keywords: hello world, example, echo
+  s:softwareVersion: 0.1.0
   label: A basic echo process
   doc: |
     An example process that takes a name as input, and echoes
     it back as output. Intended to demonstrate a simple
     process with a single literal input.
+
+  hints:
+    cwltool:Secrets:
+      secrets:
+        - name
 
   inputs:
     name:
@@ -30,10 +46,17 @@ $graph:
       run: '#hello-cl'
       out:
       - echo
-  id: hello
-  s:keywords: hello world, example, echo
-  s:softwareVersion: 0.1.0
 - class: CommandLineTool
+  id: hello-cl
+  s:softwareVersion: 1.0.0
+  baseCommand: echo
+
+  requirements:
+    DockerRequirement:
+      dockerPull: ubuntu:latest
+    EnvVarRequirement:
+      envDef:
+        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
   inputs:
     name:
@@ -53,21 +76,3 @@ $graph:
       outputBinding:
         glob: output.txt
   stdout: output.txt
-
-  requirements:
-    DockerRequirement:
-      dockerPull: ubuntu:latest
-    EnvVarRequirement:
-      envDef:
-        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-  baseCommand: echo
-
-  id: hello-cl
-  s:softwareVersion: 1.0.0
-$namespaces:
-  cwltool: http://commonwl.org/cwltool#
-  s: https://schema.org/
-$schemas:
-- https://schema.org/version/latest/schemaorg-current-https.rdf
-- http://schema.org/version/9.0/schemaorg-current-http.rdf
-cwlVersion: v1.0
