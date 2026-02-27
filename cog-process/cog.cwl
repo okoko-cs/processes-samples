@@ -63,6 +63,11 @@ $graph:
       doc: List of COG files created from input products
       type: File[]
       outputSource: node_cog/output_cog
+      publish:stac:
+        assets:
+          - file_regex: ".*\\.tif"
+            type: "image/tiff; application=geotiff; profile=cloud-optimized"
+
     thumbnail:
       label: Thumbnail
       doc: Thumbnail created from merged COG files
