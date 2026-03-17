@@ -32,14 +32,15 @@ $graph:
   baseCommand: nvidia-smi
   arguments: []
 
-  requirements:
+  hints:
     DockerRequirement:
       dockerPull: nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
     cwltool:CUDARequirement:
       cudaVersionMin: "12.0"
-      cudaComputeCapability: "7.5"
+      cudaComputeCapability: "8.0"
       cudaDeviceCountMin: 1
-      cudaDeviceCountMax: 4
+      cudaDeviceCountMax: 2
+
   inputs: []
 
   outputs:
