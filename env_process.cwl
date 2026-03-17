@@ -30,7 +30,10 @@ $graph:
   arguments: []
   hints:
     DockerRequirement:
-      dockerPull: debian:stretch-slim
+      dockerPull: ubuntu:latest
+    EnvVarRequirement:
+      envDef:
+        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
   inputs: []
 
