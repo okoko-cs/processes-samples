@@ -3,7 +3,6 @@ cwlVersion: v1.2
 
 $namespaces:
   s: "https://schema.org/"
-  cwltool: "http://commonwl.org/cwltool#"
 $schemas:
   - "http://schema.org/version/latest/schemaorg-current-http.rdf"
 
@@ -17,11 +16,6 @@ $graph:
     An example process that takes a name as input, and echoes
     it back as output. Intended to demonstrate a simple
     process with a single literal input.
-
-  hints:
-    cwltool:Secrets:
-      secrets:
-        - name
 
   inputs:
     name:
