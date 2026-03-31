@@ -34,7 +34,7 @@ $graph:
       type: string
 
   outputs:
-    echo:
+    - id: echo
       type: File
       outputSource: node_hello/echo
 
