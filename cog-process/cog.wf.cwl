@@ -92,7 +92,7 @@ steps:
     out:
       - output_cog
   node_merge:
-    run: "https://gitlab.si.c-s.fr/space_applications/process-services/processes/processes-samples/-/blob/29a7808af994beecd38715b8bfda384e8c9e8102/cog-process/merge.cwl"
+    run: "https://gitlab.si.c-s.fr/space_applications/products/antflow/processes/processes-samples/-/blob/29a7808af994beecd38715b8bfda384e8c9e8102/cog-process/merge.cwl"
     label: COG merge
     doc: |
       COG merge step to merge all COG files into a single file.

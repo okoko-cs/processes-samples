@@ -1,7 +1,7 @@
 # Eodag-search CWL example
 
 A CWL using
-[eodag-search](https://gitlab.si.c-s.fr/space_applications/process-services/eodag-search)
+[eodag-search](https://gitlab.si.c-s.fr/space_applications/products/antflow/sandbox/eodag-search)
 tool.
 
 Run with:
