@@ -1,6 +1,7 @@
 #!/usr/bin/env cwl-runner
 cwlVersion: v1.2
 class: CommandLineTool
+id: gdal-cog-cl
 s:softwareVersion: latest
 requirements:
   InlineJavascriptRequirement: {}
