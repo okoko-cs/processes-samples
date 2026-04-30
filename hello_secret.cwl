@@ -32,6 +32,12 @@ $graph:
       label: Name
       doc: Name input field
       type: string
+    titles:
+      label: Titles
+      doc: Titles input field
+      type:
+        - "null"
+        - string[]
 
   outputs:
     - id: echo
@@ -43,6 +49,7 @@ $graph:
       in:
         message: message
         name: name
+        titles: titles
       run: '#hello-cl'
       out:
       - echo
@@ -69,6 +76,13 @@ $graph:
       default: John Doe
       inputBinding:
         position: 2
+    titles:
+      type: string[]
+      default: []
+      inputBinding:
+        position: 3
+        prefix: "known as "
+        itemSeparator: ", "
 
   outputs:
     echo:
