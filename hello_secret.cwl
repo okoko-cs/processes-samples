@@ -24,13 +24,13 @@ $graph:
         - name
 
   inputs:
-    name:
-      label: Name
-      doc: Name input field
-      type: string
     message:
       label: Message
       doc: Message input field
+      type: string
+    name:
+      label: Name
+      doc: Name input field
       type: string
 
   outputs:
@@ -41,8 +41,8 @@ $graph:
   steps:
     node_hello:
       in:
-        name: name
         message: message
+        name: name
       run: '#hello-cl'
       out:
       - echo
@@ -59,16 +59,16 @@ $graph:
         PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
   inputs:
-    name:
-      type: string
-      default: John Doe
-      inputBinding:
-        position: 2
     message:
       type: string
       default: Hello
       inputBinding:
         position: 1
+    name:
+      type: string
+      default: John Doe
+      inputBinding:
+        position: 2
 
   outputs:
     echo:
