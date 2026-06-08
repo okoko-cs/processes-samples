@@ -19,6 +19,7 @@ requirements:
   SchemaDefRequirement:
     types:
       - $import: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml
+      - $import: ./providers.yml
 inputs:
   bounding_box:
     label: Bounding box
@@ -50,7 +51,7 @@ inputs:
   provider:
     label: Provider
     doc: EODAG search provider.
-    type: string?
+    type: ./providers.yml#EODAGProvider
     default: cop_dataspace
 outputs:
   output_cogs:
@@ -77,7 +78,9 @@ steps:
       date_start: date_start
       date_end: date_end
       product_type: product_type
-      provider: provider
+      provider:
+        source: provider
+        valueFrom: $(self)
     out:
       - result_files
   node_cog:

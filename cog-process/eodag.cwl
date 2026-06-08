@@ -151,7 +151,7 @@ $graph:
         doc: |
           EODAG search provider.
           See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
-        type: string?
+        type: string
         default: cop_dataspace
         inputBinding: null
     outputs:

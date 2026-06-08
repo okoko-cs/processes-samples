@@ -1,0 +1,4 @@
+- type: enum
+  name: EODAGProvider
+  symbols:
+    - cop_dataspace

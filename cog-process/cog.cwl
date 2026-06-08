@@ -22,6 +22,7 @@ $graph:
     SchemaDefRequirement:
       types:
         - $import: https://raw.githubusercontent.com/eoap/schemas/0.2.0/ogc.yaml
+        - $import: ./providers.yml
 
   inputs:
     bounding_box:
@@ -54,7 +55,7 @@ $graph:
     provider:
       label: Provider
       doc: EODAG search provider.
-      type: string?
+      type: ./providers.yml#EODAGProvider
       default: cop_dataspace
 
   outputs:
@@ -87,7 +88,9 @@ $graph:
         date_start: date_start
         date_end: date_end
         product_type: product_type
-        provider: provider
+        provider:
+          source: provider
+          valueFrom: $(self)
       run: '#eodag-search-cl'
       out:
       - search_results_file
@@ -197,7 +200,7 @@ $graph:
       doc: |
         EODAG search provider.
         See https://eodag.readthedocs.io/en/stable/getting_started_guide/register.html?highlight=provider
-      type: string?
+      type: string
       default: cop_dataspace
       inputBinding: null
 
