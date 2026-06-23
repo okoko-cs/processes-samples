@@ -61,9 +61,10 @@ $graph:
         valueFrom: |
           ${
             var script = "set -eu\n";
+            var dir = inputs.output_dir;
             var items = inputs.fake_items;
             for (var i = 0; i < items.length; i++) {
-              var p = items[i].file_path;
+              var p = dir + "/" + items[i].file_path;
               var c = items[i].content;
               script += "mkdir -p \"$(dirname \"" + p + "\")\"\n";
               script += "cat > \"" + p + "\" <<'CWL_ITEM_EOF'\n";
@@ -75,6 +76,11 @@ $graph:
             return script;
           }
     inputs:
+      output_dir:
+        type: string
+        label: Output directory name
+        doc: Precise name of the directory the fake items are written into.
+        default: records
       fake_items:
         type:
           type: array
@@ -96,7 +102,7 @@ $graph:
         label: Output tree
         doc: Directory tree containing all files created from the fake items.
         outputBinding:
-          glob: .
+          glob: $(inputs.output_dir)
 
   - id: main
     class: Workflow
@@ -115,6 +121,11 @@ $graph:
         type: string
         label: STAC output file name
         default: stac.json
+      output_dir:
+        type: string
+        label: Output directory name
+        doc: Precise name of the directory the fake items are written into.
+        default: outputs
       fake_items:
         type:
           type: array
@@ -138,6 +149,7 @@ $graph:
       write_items:
         run: "#fake_items_writer"
         in:
+          output_dir: output_dir
           fake_items: fake_items
         out: [records]
     outputs:
