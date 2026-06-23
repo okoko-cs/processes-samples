@@ -18,6 +18,7 @@ $graph:
       - valueFrom: |
           stac_json="$0"
           out_file="$1"
+          mkdir -p "$(dirname "$out_file")"
           printf '%s\n' "$stac_json" | tee "$out_file"
         position: 0
     inputs:
@@ -31,16 +32,18 @@ $graph:
         type: string
         label: Output file name
         doc: Name of the file the STAC JSON is written to.
-        default: stac.json
+        default: product-a/stac.json
         inputBinding:
           position: 2
     outputs:
       stac:
-        type: File
-        label: STAC item file
-        doc: File containing the STAC JSON written from the input string.
+        type: Directory
+        label: STAC product directory
+        doc: |
+          Parent directory of out_file. When out_file is a path like
+          product-a/stac.json the output is the product-a directory.
         outputBinding:
-          glob: $(inputs.out_file)
+          glob: $(inputs.out_file.split('/').slice(0, -1).join('/') || '.')
 
   - id: fake_items_writer
     class: CommandLineTool
@@ -120,12 +123,12 @@ $graph:
       out_file:
         type: string
         label: STAC output file name
-        default: stac.json
+        default: product-a/stac.json
       output_dir:
         type: string
         label: Output directory name
         doc: Precise name of the directory the fake items are written into.
-        default: outputs
+        default: product-b
       fake_items:
         type:
           type: array
@@ -154,8 +157,8 @@ $graph:
         out: [records]
     outputs:
       stac:
-        type: File
-        label: STAC item file
+        type: Directory
+        label: STAC product directory
         outputSource: echo_stac/stac
       records:
         type: Directory
