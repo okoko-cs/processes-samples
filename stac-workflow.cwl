@@ -124,11 +124,6 @@ $graph:
         type: string
         label: STAC output file name
         default: product-a/stac.json
-      output_dir:
-        type: string
-        label: Output directory name
-        doc: Precise name of the directory the fake items are written into.
-        default: product-b
       fake_items:
         type:
           type: array
@@ -142,15 +137,22 @@ $graph:
                 type: string
         label: List of fake items
         doc: List of (file_path, content) records to create.
+      output_dir:
+        type: string
+        label: Output directory name
+        doc: Precise name of the directory the fake items are written into.
+        default: product-b/outputs
     steps:
       echo_stac:
         run: "#stac_echo"
+        label: STAC JSON to file
         in:
           stac_json: stac_json
           out_file: out_file
         out: [stac]
       write_items:
         run: "#fake_items_writer"
+        label: Fake items to files
         in:
           output_dir: output_dir
           fake_items: fake_items
