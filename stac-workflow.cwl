@@ -18,7 +18,7 @@ $graph:
       - valueFrom: |
           stac_json="$0"
           out_file="$1"
-          mkdir -p "$(dirname "$out_file")"
+          mkdir -p "\$(dirname "$out_file")"
           printf '%s\n' "$stac_json" | tee "$out_file"
         position: 0
     inputs:
@@ -43,7 +43,12 @@ $graph:
           Parent directory of out_file. When out_file is a path like
           product-a/stac.json the output is the product-a directory.
         outputBinding:
-          glob: $(inputs.out_file.split('/').slice(0, -1).join('/') || '.')
+          glob: |
+            ${
+              var parts = inputs.out_file.split("/");
+              parts.pop();
+              return parts.length > 0 ? parts.join("/") : ".";
+            }
 
   - id: fake_items_writer
     class: CommandLineTool
