@@ -1,0 +1,7 @@
+- type: record
+  name: User
+  fields:
+  - type: string
+    name: name
+  - type: string
+    name: email
