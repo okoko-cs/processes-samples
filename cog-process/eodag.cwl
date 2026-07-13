@@ -76,7 +76,7 @@ $graph:
       DockerRequirement:
         dockerPull: |-
           643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
-    baseCommand: [eodag, -vvv, download]
+    baseCommand: [-vvv, download]
     arguments:
       - prefix: --output-dir
         valueFrom: $(runtime.outdir)
@@ -101,7 +101,7 @@ $graph:
       DockerRequirement:
         dockerPull: |-
           643vlk6z.gra7.container-registry.ovh.net/space_applications/eodag:3.6.0
-    baseCommand: [eodag, -vvv, search]
+    baseCommand: [-vvv, search]
     arguments:
       - prefix: --storage
         valueFrom: search_results.geojson
