@@ -9,7 +9,9 @@ $graph:
   s:keywords: GPOS, PoC, Load test perf
 
 
-  requirements:
+  requirements:   
+    NetworkAccess:
+      networkAccess: true
     ScatterFeatureRequirement: {}
     DockerRequirement:
       dockerOutputDirectory: /gpos/workdir
@@ -254,10 +256,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/production-common/mock-app:main
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   arguments:
     - valueFrom: "/generateJobOrder.bash"
   inputs:
@@ -300,10 +302,10 @@ $graph:
         - entry: $(inputs.ipf_workdir)
           writable: true
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   inputs:
     patched_preparation_event:
       label: "Patched preparation event"
@@ -342,10 +344,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   inputs:
     job_order:
       label: "Input job order"
@@ -385,10 +387,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   inputs:
     job_order:
       label: "Input job order"
@@ -428,10 +430,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   inputs:
     job_order:
       label: "Input job order"
@@ -472,10 +474,10 @@ $graph:
         - entryname: "application-custom.yaml"
           entry: $(inputs.application_properties_upload)
     ResourceRequirement:
-      coresMin: 0
-      coresMax: 0.1
-      ramMin: 1
-      ramMax: 1
+      coresMin: 1
+      coresMax: 2
+      ramMin: 1024
+      ramMax: 4096
   inputs:
     ipf_execution_job:
       label: "Patched IPF execution job"
