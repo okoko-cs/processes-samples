@@ -303,9 +303,9 @@ $graph:
           writable: true
     ResourceRequirement:
       coresMin: 1
-      coresMax: 2
+      coresMax: 1
       ramMin: 1024
-      ramMax: 4096
+      ramMax: 1024
   inputs:
     patched_preparation_event:
       label: "Patched preparation event"
@@ -345,9 +345,9 @@ $graph:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
       coresMin: 1
-      coresMax: 2
+      coresMax: 1
       ramMin: 1024
-      ramMax: 4096
+      ramMax: 2096
   inputs:
     job_order:
       label: "Input job order"
@@ -388,9 +388,9 @@ $graph:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
       coresMin: 1
-      coresMax: 2
+      coresMax: 1
       ramMin: 1024
-      ramMax: 4096
+      ramMax: 2096
   inputs:
     job_order:
       label: "Input job order"
@@ -431,9 +431,9 @@ $graph:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
       coresMin: 1
-      coresMax: 2
+      coresMax: 1
       ramMin: 1024
-      ramMax: 4096
+      ramMax: 2096
   inputs:
     job_order:
       label: "Input job order"
@@ -477,7 +477,7 @@ $graph:
       coresMin: 1
       coresMax: 2
       ramMin: 1024
-      ramMax: 4096
+      ramMax: 2096
   inputs:
     ipf_execution_job:
       label: "Patched IPF execution job"
