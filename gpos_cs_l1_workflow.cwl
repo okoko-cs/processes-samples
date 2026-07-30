@@ -256,10 +256,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/production-common/mock-app:main
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 2
-      ramMin: 1024
-      ramMax: 4096
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
+      ramMax: 2048
   arguments:
     - valueFrom: "/generateJobOrder.bash"
   inputs:
@@ -302,10 +302,10 @@ $graph:
         - entry: $(inputs.ipf_workdir)
           writable: true
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 1024
-      ramMax: 1024
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
+      ramMax: 2048
   inputs:
     patched_preparation_event:
       label: "Patched preparation event"
@@ -344,9 +344,9 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 1024
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
       ramMax: 2096
   inputs:
     job_order:
@@ -387,10 +387,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 1024
-      ramMax: 2096
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
+      ramMax: 2048
   inputs:
     job_order:
       label: "Input job order"
@@ -430,10 +430,10 @@ $graph:
     DockerRequirement:
       dockerPull: registry.gitlab.si.c-s.fr/gpos/cryosat2/ipf1:feat-ipfs-for-cwl
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 1
-      ramMin: 1024
-      ramMax: 2096
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
+      ramMax: 2048
   inputs:
     job_order:
       label: "Input job order"
@@ -474,10 +474,10 @@ $graph:
         - entryname: "application-custom.yaml"
           entry: $(inputs.application_properties_upload)
     ResourceRequirement:
-      coresMin: 1
-      coresMax: 2
-      ramMin: 1024
-      ramMax: 2096
+      coresMin: 0.5
+      coresMax: 0.5
+      ramMin: 1536
+      ramMax: 2048
   inputs:
     ipf_execution_job:
       label: "Patched IPF execution job"
