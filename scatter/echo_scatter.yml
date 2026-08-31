@@ -1,0 +1,9 @@
+message_array:
+  - Alice
+  - Bob
+  - Charlie
+
+sleep_times:
+  - 8
+  - 10
+  - 2
