@@ -17,11 +17,19 @@ $graph:
     it back as output. Intended to demonstrate a simple
     process with a single literal input.
 
+  requirements:
+    StepInputExpressionRequirement: {}
+
   inputs:
-    name:
-      label: Name
-      doc: Name input field
-      type: string
+    user:
+      type:
+        type: record
+        name: User
+        fields:
+        - type: string
+          name: name
+        - type: string
+          name: email
     message:
       label: Message
       doc: Message input field
@@ -35,7 +43,9 @@ $graph:
   steps:
     node_hello:
       in:
-        name: name
+        name:
+          source: user
+          valueFrom: $(self.name)
         message: message
       run: '#hello-cl'
       out:
