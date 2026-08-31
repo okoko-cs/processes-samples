@@ -1,51 +1,31 @@
 #!/usr/bin/env cwl-runner
-cwlVersion: v1.0
-$namespaces:
-  cwltool: http://commonwl.org/cwltool#
-
+cwlVersion: v1.2
 $graph:
-
 - class: Workflow
-  id: sleep
-
+  id: main
   inputs:
     duration:
       label: duration
       type: int
       default: 60
-
   outputs: []
-
   steps:
     node_sleep:
       in:
         duration: duration
       run: '#sleep-cl'
       out: []
-
-  hints:
-    - class: FlavorInfo
-      flavors: ["kubernetes"]
-
 - class: CommandLineTool
   id: sleep-cl
-
+  requirements:
+    DockerRequirement:
+      dockerPull: debian:stretch-slim
   baseCommand: sleep
   arguments: []
-
-  requirements:
-    cwltool:ShmSize:
-      shmSize: 128m
-
   inputs:
     duration:
       type: int
       default: 60
       inputBinding:
         position: 1
-
   outputs: []
-
-  hints:
-    DockerRequirement:
-      dockerPull: debian:stretch-slim
