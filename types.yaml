@@ -1,0 +1,13 @@
+- type: record
+  name: PersonCard
+  fields:
+    name: string
+    phone: string
+    email: string
+- type: record
+  name: Commit
+  fields:
+    - name: sha
+      type: string
+    - name: author
+      type: string

@@ -1,0 +1,6 @@
+- type: enum
+  name: RockPaperScissors
+  symbols:
+    - rock
+    - paper
+    - scissors
