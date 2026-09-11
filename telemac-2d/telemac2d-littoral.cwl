@@ -99,7 +99,7 @@ $graph:
     echo "Copying study directory content into work directory"
     cp -r "$(inputs.study_dir)"/. ./
     echo "Running TELEMAC-2D on $(inputs.steering_file) (ncsize=$(inputs.ncsize), ncnode=1)"
-    telemac2d.py /opt/open_telemac/examples/gaia/littoral-t2d-tom/ --ncsize $(inputs.ncsize) --ncnode 1
+    telemac2d.py "$(inputs.steering_file)" --ncsize $(inputs.ncsize) --ncnode 1
   outputs:
     results:
       label: Simulation results directory
