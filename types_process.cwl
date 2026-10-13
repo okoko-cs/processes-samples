@@ -176,6 +176,7 @@ $graph:
           name: Person
           fields:
             name: string
+            alive: boolean
             sex:
               type:
                 type: enum
