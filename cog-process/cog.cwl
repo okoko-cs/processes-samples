@@ -61,13 +61,12 @@ $graph:
   outputs:
     output_cogs:
       label: COG files
-      doc: List of COG files created from input products
-      type: File[]
-      outputSource: node_cog/output_cog
-      publish:stac:
-        assets:
-          - file_regex: ".*\\.tif"
-            type: "image/tiff; application=geotiff; profile=cloud-optimized"
+      doc: |
+        List of COG files created from input products.
+        Each COG is published in its own directory along with a 'stac-item.json'
+        merged by the publisher to describe the asset as a Cloud Optimized GeoTIFF.
+      type: Directory[]
+      outputSource: node_stac_item/output_dir
 
     thumbnail:
       label: Thumbnail
@@ -115,6 +114,18 @@ $graph:
       run: '#cog-cl'
       out:
       - output_cog
+    node_stac_item:
+      label: COG STAC item
+      doc: |
+        Package each COG file with a producer-provided STAC item
+        setting the Cloud Optimized GeoTIFF media type of the asset.
+      in:
+        cog:
+          source: node_cog/output_cog
+      scatter: cog
+      run: '#stac-item-cl'
+      out:
+      - output_dir
     node_merge:
       label: COG merge
       doc: |
@@ -277,6 +288,60 @@ $graph:
       type: File
       outputBinding:
         glob: '*.tif'
+
+- class: CommandLineTool
+  id: stac-item-cl
+  s:softwareVersion: latest
+
+  label: COG STAC item tool
+  doc: |
+    Create a directory containing the COG file and a 'stac-item.json'
+    which is merged by antflow-publisher into the generated STAC item.
+
+  requirements:
+    InlineJavascriptRequirement: {}
+    InitialWorkDirRequirement:
+      listing:
+      - entryname: stac-item.json
+        entry: |-
+          ${
+            var assets = {};
+            assets[inputs.cog.basename] = {
+              href: "./" + inputs.cog.basename,
+              type: "image/tiff; application=geotiff; profile=cloud-optimized",
+              roles: ["data"]
+            };
+            return JSON.stringify({
+              type: "Feature",
+              stac_version: "1.1.0",
+              id: inputs.cog.nameroot,
+              geometry: null,
+              properties: {datetime: new Date().toISOString()},
+              links: [],
+              assets: assets
+            }, null, 2);
+          }
+
+  hints:
+    DockerRequirement:
+      dockerPull: osgeo/gdal:alpine-small-3.6.3
+
+  baseCommand: [sh, -c]
+
+  arguments:
+  - valueFrom: |-
+      mkdir -p "$(inputs.cog.nameroot)" && cp "$(inputs.cog.path)" stac-item.json "$(inputs.cog.nameroot)/"
+
+  inputs:
+    cog:
+      label: COG file
+      type: File
+
+  outputs:
+    output_dir:
+      type: Directory
+      outputBinding:
+        glob: $(inputs.cog.nameroot)
 
 - class: CommandLineTool
   id: merge-cl
